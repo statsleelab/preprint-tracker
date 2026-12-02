@@ -81,18 +81,27 @@ function sumPeriods(series) {
   return [...totals].sort(([left], [right]) => left < right ? -1 : 1);
 }
 
+function monthlyGrowthCohort(scope, sources, monthRows) {
+  if (scope.id !== 'all') return { sources, rows: monthRows[0] || [] };
+  const latest = monthRows.map(rows => rows.at(-1)?.[0] || '').sort().at(-1);
+  if (!latest) return { sources: [], rows: [] };
+  const { indices, rows } = fixedMonthlyCohort(monthRows, '2019-12', latest);
+  return { sources: indices.map(i => sources[i]), rows };
+}
+
 function renderVolume(scope) {
   const sources = optionsFor(scope);
   const annualRows = sources.map(source => source.years.map(row => row.slice(0, 2)));
   const monthlySources = sources.filter(source => source.monthly);
   const monthRows = monthlySources.map(source => completeMonths(source.monthly, source.through));
   const yearly = sharedGrowth(sources.map(completeYears), year => year - 1);
-  const monthly = sharedGrowth(monthRows, sameMonthLastYear);
+  const monthCohort = monthlyGrowthCohort(scope, monthlySources, monthRows);
+  const monthly = sharedGrowth([monthCohort.rows], sameMonthLastYear);
   const totals = sumPeriods(annualRows);
   const [lastYear, thisYear] = totals.at(-1);
   const total = totals.reduce((sum, [, count]) => sum + count, 0);
   const firstYear = totals[0][0];
-  const comparing = change => scope.id === 'all' ? ` · ${change.sources} servers` : '';
+  const comparing = count => scope.id === 'all' ? ` · ${count} servers` : '';
 
   $('volume-scope').textContent = scope.id === 'all'
     ? 'The totals count each server’s records. A paper posted on two servers appears in both.'
@@ -106,9 +115,9 @@ function renderVolume(scope) {
     metric(`Posted in ${lastYear}`, number(thisYear),
       scope.id === 'all' ? 'Through each server’s coverage date' : `Through ${date(scope.through)}`),
     metric('Annual growth', yearly ? signedPercent(yearly.rate) : '—',
-      yearly ? `${yearly.key} vs. ${yearly.prior}${comparing(yearly)}` : 'Two complete years required'),
+      yearly ? `${yearly.key} vs. ${yearly.prior}${comparing(yearly.sources)}` : 'Two complete years required'),
     metric('Monthly growth vs. last year', monthly ? signedPercent(monthly.rate) : '—',
-      monthly ? `${monthName(monthly.key)} vs. ${monthName(monthly.prior)}${comparing(monthly)}` : 'No matching months'),
+      monthly ? `${monthName(monthly.key)} vs. ${monthName(monthly.prior)}${comparing(monthCohort.sources.length)}` : 'No matching months'),
   );
 
   for (const button of $('periods').querySelectorAll('button')) {
@@ -178,9 +187,8 @@ function renderGrowth(scope) {
   }
   const combined = scope.id === 'all';
   const months = sources.map(source => completeMonths(source.monthly, source.through));
-  const latest = months.map(rows => rows.at(-1)?.[0] || '').sort().at(-1);
-  const cohort = combined && latest ? fixedMonthlyCohort(months, '2019-12', latest) : null;
-  const rows = combined ? cohort?.rows || [] : months[0];
+  const cohort = monthlyGrowthCohort(scope, sources, months);
+  const rows = cohort.rows;
   const growth = yearOverYear(rows).filter(([month]) => month >= '2020-12');
   const first = growth.findIndex(([, rate]) => rate !== null);
   if (first < 0) {
@@ -194,7 +202,8 @@ function renderGrowth(scope) {
     tick: monthName(month), full: monthName(month),
     extra: rate === null ? '' : `${number(counts.get(month))} vs. ${number(counts.get(sameMonthLastYear(month)))} a year earlier`,
   }));
-  const series = [{ label: combined ? 'Combined growth' : scope.label, color: seriesColor(scope),
+  const label = combined ? `Combined growth · ${cohort.sources.length} servers` : scope.label;
+  const series = [{ label, color: seriesColor(scope),
     values: values.map(([, rate]) => rate) }];
   legend($('growth-legend'), series);
   drawChart(chart, { labels, series, height: 235,
@@ -213,7 +222,7 @@ function renderGrowth(scope) {
     }
   }
   if (combined) {
-    const names = new Intl.ListFormat('en').format(cohort.indices.map(i => sources[i].label));
+    const names = new Intl.ListFormat('en').format(cohort.sources.map(source => source.label));
     coverage.textContent = `The combined line uses complete monthly data from ${names}. Choose a server above to see its trend.`;
   }
 }
