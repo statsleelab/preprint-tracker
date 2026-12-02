@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { slope, yearOverYear } from '../site/metrics.js';
+import { slope, yearOverYear } from '../docs/metrics.js';
 
 test('growth uses matched months and excludes an incomplete trailing month', () => {
   const rows = [['2025-10', 10], ['2025-11', 20], ['2026-10', 15], ['2026-11', 50]];

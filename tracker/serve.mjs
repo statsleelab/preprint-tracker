@@ -7,6 +7,6 @@ const { values } = parseArgs({ options: {
   strictPort: { type: 'boolean' },
 } });
 const processResult = spawnSync('python3', [
-  '-m', 'http.server', '--bind', values.host, '--directory', 'site', values.port,
+  '-m', 'http.server', '--bind', values.host, '--directory', 'docs', values.port,
 ], { stdio: 'inherit' });
 process.exitCode = processResult.status ?? 1;

@@ -7,16 +7,16 @@ Preprint Tracker is a static research dashboard for first postings and reported 
 Use Python 3.11 or later. Node 22 or later is needed for the JavaScript tests and the optional `npm run dev` command. The website and data pipeline have no external package dependencies.
 
 ```sh
-python3 -m http.server 8000 --directory site
+python3 -m http.server 8000 --directory docs
 ```
 
-Open [the local dashboard](http://localhost:8000/). The committed snapshot loads over HTTP. Read [the methodology](site/methodology.html) for definitions and source links.
+Open [the local dashboard](http://localhost:8000/). The committed snapshot loads over HTTP. Read [the methodology](docs/methodology.html) for definitions and source links.
 
 ## Refresh the data
 
 ```sh
 python3 -m tracker.refresh
-python3 -m tracker.validate site/data.json
+python3 -m tracker.validate docs/data.json
 python3 -m unittest discover -s tests
 npm test
 ```
@@ -37,11 +37,13 @@ An older rebuild needs its own cache, state, and output paths. The live source c
 - `tracker/api.py` validates paginated source windows and saves normalized metadata.
 - `tracker/reports.py` reads the source count reports.
 - `tracker/analysis.py` computes cohort statistics from those inputs.
-- `tracker/refresh.py` orchestrates updates and exports `site/data.json`.
-- `site/` renders the committed aggregates and contains the [methodology page](site/methodology.html).
+- `tracker/refresh.py` orchestrates updates and exports `docs/data.json`.
+- `docs/` renders the committed aggregates and contains the [methodology page](docs/methodology.html).
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/dashboard.yml` refreshes the data every day at 10:17 UTC and deploys the static `site/` directory. Pushes affecting the site publish the checked-in snapshot. A manual run offers the option to refresh first.
+The workflow in `.github/workflows/dashboard.yml` refreshes the data every day at 10:17 UTC and publishes the static `docs/` directory. The dashboard is available at [Preprint Tracker](https://statsleelab.github.io/preprint-tracker/).
 
-To enable the initial deployment, a repository administrator opens **Settings → Pages → Build and deployment** and selects **GitHub Actions** as the source. Then open **Actions → Refresh and publish dashboard → Run workflow**, choose `main`, and leave the refresh option unchecked to publish the committed snapshot. The deployment job displays the Pages URL. GitHub determines whether Pages is available for a private repository from its plan and organization settings.
+In **Settings → Pages → Build and deployment**, the branch source is **main /docs**. GitHub Pages builds the site on a regular push. The workflow requests a branch build through the GitHub Pages API after a scheduled or manual refresh because a push made with the workflow token does not start a Pages build by itself. The workflow also supports selecting **GitHub Actions** as the publishing source, using the same directory as its deployment artifact.
+
+To publish on demand, use **Actions → Refresh and publish dashboard → Run workflow** from `main`. Clear the refresh option to publish the committed snapshot.

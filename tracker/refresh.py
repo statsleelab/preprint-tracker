@@ -164,7 +164,7 @@ if __name__ == "__main__":
     parser.add_argument("--offline", action="store_true", help="Rebuild from the last successful cached refresh")
     parser.add_argument("--cache", type=Path, default=Path("data/cache"))
     parser.add_argument("--state", type=Path, default=Path("data/refresh.json"))
-    parser.add_argument("--output", type=Path, default=Path("site/data.json"))
+    parser.add_argument("--output", type=Path, default=Path("docs/data.json"))
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--audit-months", type=int, default=3, help="Old publication months to recheck per server")
     args = parser.parse_args()
