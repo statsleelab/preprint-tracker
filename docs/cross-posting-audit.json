@@ -1,0 +1,1392 @@
+{
+  "period": {
+    "from": "2026-06-01",
+    "through": "2026-06-30"
+  },
+  "auditDate": "2026-12-02",
+  "matchingRule": "Same normalized title and matching first author or two authors with distinct surnames. An author match requires agreeing ORCIDs when both are supplied, or the same normalized surname and given-name initial otherwise. Two title matches with different author metadata were confirmed by comparing abstracts.",
+  "scopeNotes": [
+    "arXiv records use June 2026 identifiers. firstSubmitted is the API submission date.",
+    "medRxiv returned 1,412 distinct first-version records for 1,440 reported June postings.",
+    "The SSRN source is annual and the tracked TechRxiv feed has no June 2026 records."
+  ],
+  "servers": [
+    {
+      "server": "arXiv",
+      "records": 32040,
+      "matchable": 31994
+    },
+    {
+      "server": "bioRxiv",
+      "records": 4499,
+      "matchable": 4498
+    },
+    {
+      "server": "ChemRxiv",
+      "records": 929,
+      "matchable": 923
+    },
+    {
+      "server": "EarthArXiv",
+      "records": 156,
+      "matchable": 156
+    },
+    {
+      "server": "medRxiv",
+      "records": 1412,
+      "matchable": 1411
+    },
+    {
+      "server": "Preprints.org",
+      "records": 2231,
+      "matchable": 2231
+    },
+    {
+      "server": "PsyArXiv",
+      "records": 699,
+      "matchable": 698
+    },
+    {
+      "server": "Research Square",
+      "records": 9351,
+      "matchable": 9324
+    },
+    {
+      "server": "SocArXiv",
+      "records": 434,
+      "matchable": 429
+    }
+  ],
+  "totalPostings": 51751,
+  "postingsWithMatchableMetadata": 51664,
+  "matchedManuscripts": 88,
+  "postingsInMatchedGroups": 177,
+  "additionalPostings": 89,
+  "matches": [
+    {
+      "title": "A Correlation Aware Quantum Feature Map for Variational Quantum Classification",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-19",
+          "url": "https://arxiv.org/abs/2606.21570"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.21203/rs.3.rs-10102081/v1"
+        }
+      ]
+    },
+    {
+      "title": "A magnetic environment with reproducible spatio-temporal magnetic conditions at picotesla level",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-15",
+          "url": "https://arxiv.org/abs/2606.16722"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-21",
+          "url": "https://doi.org/10.21203/rs.3.rs-10054774/v1"
+        }
+      ]
+    },
+    {
+      "title": "A multi-agent system for spine MRI report generation from multi-sequence imaging",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-08",
+          "url": "https://arxiv.org/abs/2606.08897"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.07.730703"
+        }
+      ]
+    },
+    {
+      "title": "AEF-Econ: Toward Plug-and-Play Socioeconomic Foundation Embeddings from AlphaEarth for Urban Remote Sensing",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-15",
+          "url": "https://arxiv.org/abs/2606.20697"
+        },
+        {
+          "server": "EarthArXiv",
+          "date": "2026-06-20",
+          "url": "https://doi.org/10.31223/X51F6G"
+        }
+      ]
+    },
+    {
+      "title": "AI-Driven Lumped-Element Modeling of Human Respiratory System for Studying Voice Mechanics",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-15",
+          "url": "https://arxiv.org/abs/2606.18296"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-25",
+          "url": "https://doi.org/10.21203/rs.3.rs-9119279/v1"
+        }
+      ]
+    },
+    {
+      "title": "AI-Integrated Learning Management System for Middle School: A Longitudinal Study of Learning Outcomes Through High School and Beyond",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-02",
+          "url": "https://arxiv.org/abs/2606.07544"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.20944/preprints202606.0512.v1"
+        }
+      ]
+    },
+    {
+      "title": "An ESCO-Based Skill-Gap Detection Framework for SMEs: A Design Science Prototype of an Intelligent Learning Management System",
+      "postings": [
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.20944/preprints202606.2015.v1"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-29",
+          "url": "https://doi.org/10.21203/rs.3.rs-10155443/v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.31235/osf.io/dafeg_v1"
+        }
+      ]
+    },
+    {
+      "title": "Arbitrary high order shaped stencils for time domain finite difference schemes in seismic wave propagation",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-03",
+          "url": "https://arxiv.org/abs/2606.04882"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-15",
+          "url": "https://doi.org/10.21203/rs.3.rs-9858901/v1"
+        }
+      ]
+    },
+    {
+      "title": "Autoimmune diabetes-dependent c-Maf SUMOylation licenses inflammatory bowel disease by reshaping the gut microbiota",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.64898/2026.06.15.732285"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.21203/rs.3.rs-9926496/v1"
+        }
+      ]
+    },
+    {
+      "title": "Bayesian Joint Estimation of the Hurst Parameter and Volatility with Applications to Fractional Option Pricing",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-26",
+          "url": "https://arxiv.org/abs/2606.28522"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.20944/preprints202606.1506.v1"
+        }
+      ]
+    },
+    {
+      "title": "Behavioral profiles associated with adherence to adjuvant endocrine therapy in breast cancer: a retrospective population-based cohort study",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.64898/2026.05.25.26353903"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-9944098/v1"
+        }
+      ]
+    },
+    {
+      "title": "Benchmarking the Personalization Capabilities of Large Language Models",
+      "postings": [
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-16",
+          "url": "https://doi.org/10.20944/preprints202606.1214.v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-16",
+          "url": "https://doi.org/10.31235/osf.io/pmutj_v1"
+        }
+      ]
+    },
+    {
+      "title": "Beyond Individual Resilience: Institutional Stressors, Burnout, and Coping among Baptist Pastors in Urban Ghana",
+      "postings": [
+        {
+          "server": "PsyArXiv",
+          "date": "2026-06-07",
+          "url": "https://doi.org/10.31234/osf.io/7dyje_v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-07",
+          "url": "https://doi.org/10.31235/osf.io/56ajf_v1"
+        }
+      ]
+    },
+    {
+      "title": "Budget-Constrained Compound Library Prioritization with Risk Awareness and Uncertainty Quantification",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-25",
+          "url": "https://arxiv.org/abs/2606.26624"
+        },
+        {
+          "server": "ChemRxiv",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.26434/chemrxiv.15005227/v1"
+        }
+      ]
+    },
+    {
+      "title": "Chirality routing non-polaritonic vacuum correlations in Landau polaritons",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-29",
+          "url": "https://arxiv.org/abs/2606.00165"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-12",
+          "url": "https://doi.org/10.21203/rs.3.rs-9889704/v1"
+        }
+      ]
+    },
+    {
+      "title": "Clustering Node Attributed Networks with Graph Neural Networks and Self Learning",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-11",
+          "url": "https://arxiv.org/abs/2606.13444"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-04",
+          "url": "https://doi.org/10.21203/rs.3.rs-9902966/v1"
+        }
+      ]
+    },
+    {
+      "title": "CodeCytos: AI-assisted spatial molecular imaging analysis via code-augmented agent action space",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-30",
+          "url": "https://arxiv.org/abs/2606.00472"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-03",
+          "url": "https://doi.org/10.64898/2026.05.30.728935"
+        }
+      ]
+    },
+    {
+      "title": "Comparative Molecular Docking of Roscovitine, Nutlin-3, and Pifithrin-α at the CDK2 ATP-Binding Pocket: Interaction Profiling and Implications for p53 Pathway Modulation",
+      "postings": [
+        {
+          "server": "ChemRxiv",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.26434/chemrxiv.15005095/v1"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-10106820/v1"
+        }
+      ]
+    },
+    {
+      "title": "Confident yet Concerned: Inconsistencies in Computing Students' Attitudes on Cybersecurity",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-16",
+          "url": "https://arxiv.org/abs/2606.18541"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.21203/rs.3.rs-9973914/v1"
+        }
+      ]
+    },
+    {
+      "title": "Curved Mesh Adaptation for High-Order Finite Element Simulations",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-09",
+          "url": "https://arxiv.org/abs/2606.10763"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-08",
+          "url": "https://doi.org/10.21203/rs.3.rs-9926839/v1"
+        }
+      ]
+    },
+    {
+      "title": "Data-Efficient Exploration of Enzyme Function Using Family-Specific Machine Learning",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-03",
+          "url": "https://doi.org/10.64898/2026.06.02.729712"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.21203/rs.3.rs-9280207/v1"
+        }
+      ]
+    },
+    {
+      "title": "Defeat Devices in AI Systems",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-27",
+          "url": "https://arxiv.org/abs/2606.28863"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-08",
+          "url": "https://doi.org/10.20944/preprints202606.0604.v1"
+        }
+      ]
+    },
+    {
+      "title": "Demographic Metadata as Construct-Irrelevant Noise in DistilBERT-Based Automated Essay Scoring",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-19",
+          "url": "https://arxiv.org/abs/2606.21066"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-29",
+          "url": "https://doi.org/10.21203/rs.3.rs-10159620/v1"
+        }
+      ]
+    },
+    {
+      "title": "Developmental programming of adrenal chromaffin cell connexin plasticity by neonatal maternal separation",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.64898/2026.06.16.732707"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.20944/preprints202606.1424.v1"
+        }
+      ]
+    },
+    {
+      "title": "Do LLMs Reliably Identify Correct Information Units in Aphasic Discourse?",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-04-10",
+          "url": "https://arxiv.org/abs/2606.15696"
+        },
+        {
+          "server": "PsyArXiv",
+          "date": "2026-06-12",
+          "url": "https://doi.org/10.31234/osf.io/py9xt_v1"
+        }
+      ]
+    },
+    {
+      "title": "Effects of a 5-week heart rate biofeedback randomized intervention on texture in the Alzheimer's Disease signature cortical region",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.64898/2026.06.03.26354853"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.21203/rs.3.rs-9828565/v1"
+        }
+      ]
+    },
+    {
+      "title": "Exact solution of the Glauber-Ising model on the finite-length semi-open chain",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-15",
+          "url": "https://arxiv.org/abs/2606.16848"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.20944/preprints202606.1468.v1"
+        }
+      ]
+    },
+    {
+      "title": "Explainable Artificial Intelligence For The Detection and Characterisation of Stage B Heart Failure",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-18",
+          "url": "https://arxiv.org/abs/2606.30665"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.20944/preprints202606.1535.v1"
+        }
+      ]
+    },
+    {
+      "title": "Extracorporeal Fixation and Re-implantation for High Condylar Split Fractures: The Motamed Technique",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.64898/2026.06.02.26354404"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.20944/preprints202606.0049.v1"
+        }
+      ]
+    },
+    {
+      "title": "FINDER converts zero-background kinetic fingerprinting into area-scalable attomolar biomarker detection",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.64898/2026.06.01.729299"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-25",
+          "url": "https://doi.org/10.21203/rs.3.rs-9861361/v1"
+        }
+      ]
+    },
+    {
+      "title": "Flow mechanisms governing oscillation in a sonic fluidic oscillator",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-19",
+          "url": "https://arxiv.org/abs/2606.21330"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.21203/rs.3.rs-9861137/v1"
+        }
+      ]
+    },
+    {
+      "title": "From Question Answering to Task Completion: A Survey on Agent System and Harness Design",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-14",
+          "url": "https://arxiv.org/abs/2606.20683"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-17",
+          "url": "https://doi.org/10.20944/preprints202606.1312.v1"
+        }
+      ]
+    },
+    {
+      "title": "Geometric Phase-Space Structure in Cosmological Solutions of Einstein's Field Equations",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-08",
+          "url": "https://arxiv.org/abs/2606.17071"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.21203/rs.3.rs-9989520/v1"
+        }
+      ]
+    },
+    {
+      "title": "How Well Do Large Language Models Capture Human Personality?",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-12",
+          "url": "https://arxiv.org/abs/2606.18263"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.20944/preprints202606.0052.v1"
+        }
+      ]
+    },
+    {
+      "title": "Insidious by Design: Implications of Large Language Model algorithmic bias for the Global South",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-26",
+          "url": "https://arxiv.org/abs/2606.28333"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.20944/preprints202606.0485.v1"
+        }
+      ]
+    },
+    {
+      "title": "Instant Prior-Free Resolution Enhancement for Cross-Modality Microscopy",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.64898/2026.05.28.728601"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-25",
+          "url": "https://doi.org/10.21203/rs.3.rs-10037195/v1"
+        }
+      ]
+    },
+    {
+      "title": "Kindlin-1 loss disrupts vascular and extracellular matrix organisation to sustain hypoxia in cutaneous squamous cell carcinoma",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-03",
+          "url": "https://doi.org/10.64898/2026.06.01.728760"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-12",
+          "url": "https://doi.org/10.21203/rs.3.rs-9883915/v1"
+        }
+      ]
+    },
+    {
+      "title": "Labor Force Participation Rates: Determinants, Trends, and Emerging Issues Across Regions and Demographics",
+      "postings": [
+        {
+          "server": "Research Square",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.21203/rs.3.rs-10078651/v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.31235/osf.io/h3wbr_v1"
+        }
+      ]
+    },
+    {
+      "title": "Lifelong self-renewal and competition shape the virtual memory CD8 T-cell compartment during aging",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.07.730686"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.21203/rs.3.rs-10094329/v1"
+        }
+      ]
+    },
+    {
+      "title": "Long Live Fine-Tuning: Task-Specific Transformers Outperform Zero-Shot LLMs for Misinformation Response Classification on Reddit",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-02",
+          "url": "https://arxiv.org/abs/2606.04274"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.21203/rs.3.rs-9839922/v1"
+        }
+      ]
+    },
+    {
+      "title": "Longitudinal RNA Seq analyses reveal the prominent role of Vagococcus in broiler meat spoilage microbiome",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.64898/2026.06.04.730080"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-9883586/v1"
+        }
+      ]
+    },
+    {
+      "title": "Magnetically guided macrophage immunobots coordinate iron-metabolic cascades and immunogenic ferroptosis for tumor immunotherapy",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.64898/2026.05.29.728625"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-03",
+          "url": "https://doi.org/10.21203/rs.3.rs-9893655/v1"
+        }
+      ]
+    },
+    {
+      "title": "Magnum.np.distributed: Accelerating Finite Difference Micromagnetic Simulations with Multiple GPUs",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-31",
+          "url": "https://arxiv.org/abs/2606.01114"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.21203/rs.3.rs-9910034/v1"
+        }
+      ]
+    },
+    {
+      "title": "Maintenance of immune tolerance during aging requires competitive expansion of memory phenotype regulatory T cells",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-17",
+          "url": "https://doi.org/10.64898/2026.06.16.732599"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.21203/rs.3.rs-10058474/v1"
+        }
+      ]
+    },
+    {
+      "title": "Manifold partitioning induced sequential optical reasoning and decision framework for photonic computing",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-01",
+          "url": "https://arxiv.org/abs/2606.01616"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.21203/rs.3.rs-9434834/v1"
+        }
+      ]
+    },
+    {
+      "title": "Methodological guidelines for circadian modeling of Daylight Saving Time: application to the United States",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-17",
+          "url": "https://arxiv.org/abs/2606.19541"
+        },
+        {
+          "server": "medRxiv",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.64898/2026.06.17.26355889"
+        }
+      ]
+    },
+    {
+      "title": "Monetary Policy Transmission and Equity Market Performance in Ghana: Nonlinear, Distributional, and Time-Frequency Evidence",
+      "postings": [
+        {
+          "server": "Research Square",
+          "date": "2026-06-12",
+          "url": "https://doi.org/10.21203/rs.3.rs-9997119/v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-10",
+          "url": "https://doi.org/10.31235/osf.io/fjhbr_v1"
+        }
+      ]
+    },
+    {
+      "title": "Monolithic kinetic algorithm for heterogeneous porous media systems using a continuous one-domain approach",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-28",
+          "url": "https://arxiv.org/abs/2606.29619"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-10169483/v1"
+        }
+      ]
+    },
+    {
+      "title": "Mostly-monocular responses and other visual functions in a multiscale network model of Macaque V1",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-19",
+          "url": "https://arxiv.org/abs/2606.21785"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-24",
+          "url": "https://doi.org/10.64898/2026.06.19.733440"
+        }
+      ]
+    },
+    {
+      "title": "Mtf2 Safeguards Naïve Pluripotency by Restricting Trophectoderm Competence",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-14",
+          "url": "https://doi.org/10.64898/2026.06.13.727340"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-15",
+          "url": "https://doi.org/10.21203/rs.3.rs-9935660/v1"
+        }
+      ]
+    },
+    {
+      "title": "Multimodal MRI Characterization of Nucleus Basalis of Meynert Degeneration: Structural Atrophy and Free-water Diffusion in Parkinson's Disease Cognitive Impairment",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.64898/2026.06.08.26355183"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.21203/rs.3.rs-9971780/v1"
+        }
+      ]
+    },
+    {
+      "title": "NANOG assembles into self-limiting aging micelles that drive a sol-gel transition and modulate DNA dynamics",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-09",
+          "url": "https://arxiv.org/abs/2606.10779"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-10",
+          "url": "https://doi.org/10.64898/2026.06.09.731076"
+        }
+      ]
+    },
+    {
+      "title": "Natural Selection in the Wake of Catastrophe",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-08",
+          "url": "https://arxiv.org/abs/2606.09040"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.08.730870"
+        }
+      ]
+    },
+    {
+      "title": "Network-based analyses identify GFAP as a cross-domain hub linking synaptic, neuronal, and inflammatory markers in Alzheimer's disease",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.64898/2026.05.22.26353857"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.21203/rs.3.rs-9847455/v1"
+        }
+      ]
+    },
+    {
+      "title": "Neuromorphic Energy-Aware Learning for Adaptive Deep Brain Stimulation",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-26",
+          "url": "https://arxiv.org/abs/2606.28600"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-24",
+          "url": "https://doi.org/10.21203/rs.3.rs-10095848/v1"
+        }
+      ]
+    },
+    {
+      "title": "OCOO-T : A Simple and Scalable Virtual Cell Model for Transcriptional Perturbation Response Prediction",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-11",
+          "url": "https://arxiv.org/abs/2606.12838"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.08.731000"
+        }
+      ]
+    },
+    {
+      "title": "Ontology-constrained multi-LLM scoring of hypothesis support in the predictive processing literature",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-23",
+          "url": "https://arxiv.org/abs/2606.05206"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.21203/rs.3.rs-9861775/v1"
+        }
+      ]
+    },
+    {
+      "title": "Optimizing Irreversible Perturbations of the Unadjusted Langevin Algorithm",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-03",
+          "url": "https://arxiv.org/abs/2606.05324"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.21203/rs.3.rs-9997335/v1"
+        }
+      ]
+    },
+    {
+      "title": "Orchestrating the Twin Transition in Multinational Corporations: Technology Roadmapping for Green and Digital Global Business Services",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-11",
+          "url": "https://arxiv.org/abs/2606.12787"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.31235/osf.io/ktcxd_v1"
+        }
+      ]
+    },
+    {
+      "title": "Pattern Recognition of Zakat Optimization Potential Through Harmonization",
+      "postings": [
+        {
+          "server": "Research Square",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.21203/rs.3.rs-10117566/v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.31235/osf.io/e4xkn"
+        }
+      ]
+    },
+    {
+      "title": "Performance evaluation and benchmarking across 16 large language models on a comprehensive real-world emergency department triage data set",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.64898/2026.05.28.26353935"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-28",
+          "url": "https://doi.org/10.21203/rs.3.rs-9727564/v1"
+        }
+      ]
+    },
+    {
+      "title": "Picking Winners or Marking Them? Timing-Based Evaluation of Innovation Certification",
+      "postings": [
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.20944/preprints202606.1573.v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.31235/osf.io/t4rxy_v1"
+        }
+      ]
+    },
+    {
+      "title": "PLFest: A Multi-Site Validation of an Open Platform for Visual and Cognitive Assessment",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-28",
+          "url": "https://doi.org/10.64898/2026.06.22.733892"
+        },
+        {
+          "server": "PsyArXiv",
+          "date": "2026-06-25",
+          "url": "https://doi.org/10.31234/osf.io/3xus7_v1"
+        }
+      ]
+    },
+    {
+      "title": "Pressure-cooling remodeling of TMV coat protein reveals mechanically partitioned capsid dynamics and selective epitope masking",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-01",
+          "url": "https://doi.org/10.64898/2026.05.31.729108"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.21203/rs.3.rs-9916491/v1"
+        }
+      ]
+    },
+    {
+      "title": "Programmable spectral symmetries in an anisotropic quantum Rabi simulator",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-03",
+          "url": "https://arxiv.org/abs/2606.05270"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-9871970/v1"
+        }
+      ]
+    },
+    {
+      "title": "ProHiFlo: Hierarchical Flow Matching with Functional Guidance for De Novo Protein Generation",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-03",
+          "url": "https://arxiv.org/abs/2606.11243"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-05",
+          "url": "https://doi.org/10.20944/preprints202606.0465.v1"
+        }
+      ]
+    },
+    {
+      "title": "Projected epidemiologic and economic impact of the 7-1-7 outbreak response framework in Uganda: a stochastic modelling study of Bundibugyo Ebola virus",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-24",
+          "url": "https://doi.org/10.64898/2026.06.22.26356214"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-24",
+          "url": "https://doi.org/10.21203/rs.3.rs-10019597/v1"
+        }
+      ]
+    },
+    {
+      "title": "Psychological features of dispute content and public acceptance of AI in legal adjudication: evidence for systematic variation beyond individual differences",
+      "postings": [
+        {
+          "server": "PsyArXiv",
+          "date": "2026-06-29",
+          "url": "https://doi.org/10.31234/osf.io/5md8z_v1"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.31235/osf.io/yr9tg_v1"
+        }
+      ]
+    },
+    {
+      "title": "Quantum error correction with the toric code",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-02",
+          "url": "https://arxiv.org/abs/2606.04079"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-15",
+          "url": "https://doi.org/10.21203/rs.3.rs-9918258/v1"
+        }
+      ]
+    },
+    {
+      "title": "Real-time pedestrian attribute recognition with YOLOv8 and ResNet18",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-19",
+          "url": "https://arxiv.org/abs/2606.21200"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.21203/rs.3.rs-9960393/v1"
+        }
+      ]
+    },
+    {
+      "title": "Reconstructability of evolutionary intermediates in generative epistatic landscapes",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-26",
+          "url": "https://arxiv.org/abs/2606.27983"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.64898/2026.06.18.733143"
+        }
+      ]
+    },
+    {
+      "title": "Reliable Panel Regression: A Default Workflow for Slow-Moving, Mismeasured Variables",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-12",
+          "url": "https://arxiv.org/abs/2606.14009"
+        },
+        {
+          "server": "SocArXiv",
+          "date": "2026-06-10",
+          "url": "https://doi.org/10.31235/osf.io/s7fwa_v1"
+        }
+      ]
+    },
+    {
+      "title": "Scalable functionalization of azaindole derivatives for medicinal chemistry purposes",
+      "postings": [
+        {
+          "server": "ChemRxiv",
+          "date": "2026-06-02",
+          "url": "https://doi.org/10.26434/chemrxiv.15004242/v1"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.21203/rs.3.rs-9913833/v1"
+        }
+      ]
+    },
+    {
+      "title": "Scalar-pathway fidelity improves physical accuracy in short-range equivariant interatomic potentials",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-14",
+          "url": "https://arxiv.org/abs/2606.15892"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.21203/rs.3.rs-10021370/v1"
+        }
+      ]
+    },
+    {
+      "title": "Stromal Prostaglandin is a Dominant Spatial Regulator of Cell-fate Plasticity in Colorectal Cancer",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.64898/2026.06.14.732116"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.21203/rs.3.rs-10019683/v1"
+        }
+      ]
+    },
+    {
+      "title": "TetMaG-Guided Design and Operando Electron Holography Validation of Current-Induced Domain-Wall Motion in 3D Curved and Cornered Fe Nanobridges",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-26",
+          "url": "https://arxiv.org/abs/2606.28576"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.21203/rs.3.rs-10183391/v1"
+        }
+      ]
+    },
+    {
+      "title": "The geometry of lunar gravitational wave detection",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-03",
+          "url": "https://arxiv.org/abs/2606.04918"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-15",
+          "url": "https://doi.org/10.21203/rs.3.rs-9923730/v1"
+        }
+      ]
+    },
+    {
+      "title": "The Role of Antibody-Induced Antigen Flexibility in Regulating CD4+ T Cell Epitope Generation",
+      "postings": [
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-29",
+          "url": "https://doi.org/10.20944/preprints202606.2020.v1"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-29",
+          "url": "https://doi.org/10.21203/rs.3.rs-10148347/v1"
+        }
+      ]
+    },
+    {
+      "title": "The Unsteady Return of Command-Following: Recovery and Instability of Bedside Motor Command-Following After Acute Brain Injury",
+      "postings": [
+        {
+          "server": "medRxiv",
+          "date": "2026-06-22",
+          "url": "https://doi.org/10.64898/2026.06.19.26356104"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-28",
+          "url": "https://doi.org/10.21203/rs.3.rs-10028796/v1"
+        }
+      ]
+    },
+    {
+      "title": "Topological texture analysis of microscopy images of dynamic casein gelation and its relation to rheological properties",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-01",
+          "url": "https://arxiv.org/abs/2606.02048"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-10",
+          "url": "https://doi.org/10.21203/rs.3.rs-9724127/v1"
+        }
+      ]
+    },
+    {
+      "title": "Towards coevolution-aware ancestral sequence reconstruction",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-26",
+          "url": "https://arxiv.org/abs/2606.27942"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-09",
+          "url": "https://doi.org/10.64898/2026.06.08.731024"
+        }
+      ]
+    },
+    {
+      "title": "VFUSE: Virulent Feature Understanding with Sparse autoEncoders",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-08",
+          "url": "https://arxiv.org/abs/2606.10080"
+        },
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.08.730928"
+        }
+      ]
+    },
+    {
+      "title": "Voronoi-Elitism Genetic Algorithm: A Generic Derivative-Free Routine With Theory and Implementation for Statistical Optimization",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-05-31",
+          "url": "https://arxiv.org/abs/2606.01474"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-15",
+          "url": "https://doi.org/10.21203/rs.3.rs-9861196/v1"
+        }
+      ]
+    },
+    {
+      "title": "Why Do Older Adults Commence, Re-Commence and Continue Volunteering? Prioritising Enablers and Barriers to Participation",
+      "postings": [
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-23",
+          "url": "https://doi.org/10.20944/preprints202606.1660.v1"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-16",
+          "url": "https://doi.org/10.21203/rs.3.rs-9870746/v1"
+        }
+      ]
+    },
+    {
+      "title": "Widespread phages exhibit depth-structured infection coupled with ammonia oxidation",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.64898/2026.06.18.733297"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-25",
+          "url": "https://doi.org/10.21203/rs.3.rs-10085897/v1"
+        }
+      ]
+    },
+    {
+      "title": "World Action Models: A Survey",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-18",
+          "url": "https://arxiv.org/abs/2606.20781"
+        },
+        {
+          "server": "Preprints.org",
+          "date": "2026-06-18",
+          "url": "https://doi.org/10.20944/preprints202606.1403.v1"
+        }
+      ]
+    },
+    {
+      "title": "Zero Touch Predictive Orchestration: Automating Time-Series Models for the Cloud-Edge Continuum",
+      "postings": [
+        {
+          "server": "arXiv",
+          "firstSubmitted": "2026-06-08",
+          "url": "https://arxiv.org/abs/2606.09787"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-19",
+          "url": "https://doi.org/10.21203/rs.3.rs-9984869/v1"
+        }
+      ]
+    },
+    {
+      "title": "β-Hydroxybutyrate maintains energetically demanding neural functions during glucose deprivation",
+      "postings": [
+        {
+          "server": "bioRxiv",
+          "date": "2026-06-11",
+          "url": "https://doi.org/10.64898/2026.06.07.730699"
+        },
+        {
+          "server": "Research Square",
+          "date": "2026-06-26",
+          "url": "https://doi.org/10.21203/rs.3.rs-9961859/v1"
+        }
+      ]
+    }
+  ]
+}
