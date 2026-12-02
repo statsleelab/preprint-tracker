@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { completeMonths, sharedGrowth, slope, yearOverYear } from '../docs/metrics.js';
+import { calendarYears, completeMonths, fixedMonthlyCohort, sharedGrowth, slope, yearOverYear } from '../docs/metrics.js';
 import { pointBand } from '../docs/charts.js';
 
 test('growth uses matched months and excludes an incomplete trailing month', () => {
@@ -40,4 +40,19 @@ test('line tooltip targets touch without overlapping at the plot edges', () => {
   assert.deepEqual(pointBand(50, 40, 50, 130), [50, 70]);
   assert.deepEqual(pointBand(90, 40, 50, 130), [70, 110]);
   assert.deepEqual(pointBand(130, 40, 50, 130), [110, 130]);
+});
+
+test('the annual axis keeps years that are missing from a category', () => {
+  assert.deepEqual(calendarYears([[2021, 1], [2019, 544]]), [2019, 2020, 2021]);
+});
+
+test('a combined trend holds the source set constant across all months', () => {
+  const series = [
+    [['2025-11', 40], ['2025-12', 45], ['2026-01', 50]],
+    [['2025-11', 2], ['2026-01', 90]],
+    [['2025-11', 60], ['2025-12', 80], ['2026-01', 55]],
+  ];
+  assert.deepEqual(fixedMonthlyCohort(series, '2025-11', '2026-01'), {
+    indices: [0, 2], rows: [['2025-11', 100], ['2025-12', 125], ['2026-01', 105]],
+  });
 });

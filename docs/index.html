@@ -6,8 +6,8 @@
   <meta name="description" content="Compare posting trends across preprint servers and follow bioRxiv and medRxiv preprints to journal publication.">
   <meta name="theme-color" content="#f4f7f6">
   <title>Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
@@ -25,7 +25,7 @@
     <div class="intro">
       <div>
         <h1>The preprint pipeline</h1>
-        <p>How many preprints are posted, and what happens after they are shared?</p>
+        <p>Compare preprint activity across servers and see how long it takes for journal links to appear.</p>
       </div>
       <div class="freshness">
         <span><span class="status-dot" aria-hidden="true"></span>Last updated <time id="updated">—</time></span>
@@ -50,27 +50,29 @@
           <h2 id="volume-heading">Posting volume</h2>
           <p id="volume-scope">One count per tracked posting on each server.</p>
         </div>
-        <div class="metrics" id="volume-metrics"></div>
-        <article class="panel">
-          <div class="panel-heading">
-            <div>
-              <h3 id="volume-title">Preprints by year</h3>
-              <p id="volume-description"></p>
+        <div class="volume-overview">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3 id="volume-title">Preprints by year</h3>
+                <p id="volume-description"></p>
+              </div>
+              <div class="segments" id="periods" role="group" aria-label="Volume view">
+                <button type="button" data-mode="annual" aria-pressed="true">Annual</button>
+                <button type="button" data-mode="monthly" aria-pressed="false">Monthly</button>
+                <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+              </div>
             </div>
-            <div class="segments" id="periods" role="group" aria-label="Volume view">
-              <button type="button" data-mode="annual" aria-pressed="true">Annual</button>
-              <button type="button" data-mode="monthly" aria-pressed="false">Monthly</button>
-              <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
-            </div>
-          </div>
-          <div class="legend" id="volume-legend"></div>
-          <div class="chart" id="volume-chart"></div>
-        </article>
+            <div class="legend" id="volume-legend"></div>
+            <div class="chart" id="volume-chart"></div>
+          </article>
+          <div class="metrics" id="volume-metrics"></div>
+        </div>
         <article class="panel growth-panel">
           <div class="panel-heading">
             <div>
               <h3>Preprint growth during the AI era</h3>
-              <p>Year-over-year changes in monthly postings, with November 2022 marked for context.</p>
+              <p>Percentage change from the same month a year earlier.</p>
             </div>
           </div>
           <div class="legend" id="growth-legend"></div>
@@ -118,7 +120,7 @@
             <article class="panel">
               <div class="panel-heading"><div>
                 <h3>Time without a journal link</h3>
-                <p>Kaplan–Meier estimate with right censoring, up to five years.</p>
+                <p>Estimated share of preprints without a dated journal link, up to five years after posting.</p>
               </div></div>
               <div class="chart" id="survival-chart"></div>
               <p class="chart-note" id="survival-note"></p>
@@ -126,7 +128,7 @@
             <article class="panel">
               <div class="panel-heading"><div>
                 <h3>Observed publication delays</h3>
-                <p>Months from first posting to journal publication among dated links.</p>
+                <p>Time from first posting to journal publication for preprints with usable dates.</p>
               </div></div>
               <div class="chart" id="delay-chart"></div>
               <p class="chart-note" id="delay-note"></p>
@@ -135,7 +137,7 @@
           <article class="panel">
             <div class="panel-heading"><div>
               <h3>Publication within a fixed window</h3>
-              <p>Each rate uses a posting year with enough follow-up for the full cohort.</p>
+              <p>Each rate uses preprints with enough follow-up for that window.</p>
             </div></div>
             <div class="metrics fixed-metrics" id="fixed-metrics" aria-label="Overall rates in eligible cohorts"></div>
             <div class="table-wrap" tabindex="0" aria-label="Scrollable publication cohort table">
@@ -151,7 +153,7 @@
                 <tbody id="cohorts"></tbody>
               </table>
             </div>
-            <p class="chart-note">A dash marks a cohort that has yet to complete the observation window. Use fixed-window rates to compare cohorts.</p>
+            <p class="chart-note">The table compares full posting years. A dash marks missing counts or a follow-up window that is still open.</p>
           </article>
         </div>
       </section>

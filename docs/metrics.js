@@ -21,14 +21,25 @@ export function completeMonths(rows, through) {
   return (rows || []).filter(([month]) => month < cutoff || (month === cutoff && complete));
 }
 
+export function sameMonthLastYear(month) {
+  return `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
+}
+
 export function yearOverYear(rows, through) {
-  const months = completeMonths(rows, through);
+  const months = through ? completeMonths(rows, through) : rows;
   const lookup = new Map(months);
   return months
     .map(([month, count]) => {
-      const previous = lookup.get(`${Number(month.slice(0, 4)) - 1}${month.slice(4)}`);
+      const previous = lookup.get(sameMonthLastYear(month));
       return [month, previous > 0 ? count / previous - 1 : null];
     });
+}
+
+export function calendarYears(rows) {
+  if (!rows.length) return [];
+  const years = rows.map(([year]) => year);
+  const first = Math.min(...years);
+  return Array.from({ length: Math.max(...years) - first + 1 }, (_, i) => first + i);
 }
 
 export function completeYears(scope) {
@@ -56,7 +67,22 @@ export function sharedGrowth(series, priorPeriod) {
 
 function monthIndex(key) {
   const [year, month] = key.split('-').map(Number);
-  return year * 12 + month;
+  return year * 12 + month - 1;
+}
+
+export function fixedMonthlyCohort(series, from, through) {
+  const first = monthIndex(from);
+  const months = Array.from({ length: Math.max(0, monthIndex(through) - first + 1) }, (_, i) => {
+    const index = first + i;
+    return `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, '0')}`;
+  });
+  const lookups = series.map(rows => new Map(rows));
+  const indices = months.length ? lookups.flatMap((lookup, i) =>
+    months.every(month => lookup.has(month)) ? [i] : []) : [];
+  const rows = indices.length ? months.map(month => [
+    month, indices.reduce((sum, i) => sum + lookups[i].get(month), 0),
+  ]) : [];
+  return { indices, rows };
 }
 
 export function slope(rows, from, through) {

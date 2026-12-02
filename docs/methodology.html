@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How Preprint Tracker counts postings, journal links, and time to publication.">
   <title>Methodology · Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -24,22 +24,29 @@
       <p>How the dashboard counts postings and follows them to journal publication.</p>
     </div></div>
     <article class="panel">
-      <h2>First postings</h2>
-      <p>For bioRxiv and medRxiv, historical monthly and category counts come from the servers’ reports. The daily pipeline counts first versions from the public API for the current month through the stated UTC cutoff. Subject categories use the two servers’ taxonomies. Postings on different servers are counted separately.</p>
-      <p>arXiv figures are new submissions in its official monthly report through the last complete month. EarthArXiv figures use each OAI-PMH record’s posting date. For ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, and TechRxiv, counts use first versions and unversioned legacy DOI records registered in Crossref. A normalized manuscript DOI counts once. Older Crossref cohorts are backfilled in batches as the sources are refreshed. SSRN uses annual counts of registered posted-content records as some posting dates supply only a year.</p>
-      <p>The server coverage table shows each source’s available period. Crossref figures reflect DOI deposit coverage, and late registrations can revise past counts. Monthly charts show completed calendar months. Growth compares the same servers across complete, matching periods. Asterisks mark partial years.</p>
+      <h2>What counts as a posting</h2>
+      <ul>
+        <li><strong>bioRxiv and medRxiv.</strong> We use historical monthly and category reports and count first versions from the public API for the current month. Categories follow each server’s classification.</li>
+        <li><strong>arXiv and EarthArXiv.</strong> arXiv contributes new submissions from its monthly report. EarthArXiv contributes dated postings from its metadata feed.</li>
+        <li><strong>Crossref sources.</strong> ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, and TechRxiv contribute first versions and older DOI records without version numbers. We count each manuscript DOI once and add earlier records as they are collected.</li>
+        <li><strong>SSRN.</strong> Some Crossref records provide only a posting year, so SSRN is shown annually.</li>
+      </ul>
+      <p>The server table lists the coverage dates. Counts can change as older records are registered or added. A manuscript posted on two servers counts toward both totals.</p>
+      <p>The monthly volume and growth charts use complete calendar months. Cumulative counts can include a month in progress. An asterisk marks partial annual coverage, and a blank year shows missing source data.</p>
 
       <h2>Journal links</h2>
-      <p>Journal linkage, fixed-window publication rates, and delays cover bioRxiv and medRxiv. For their server totals, current status uses each server’s publication report grouped by first posting month. Current-month status uses the journal DOI recorded in the API’s preprint details. Category totals use the publication feed. A journal article can exist without a link in these data.</p>
+      <p>Publication charts cover bioRxiv and medRxiv. The status chart groups recorded journal links by the year each preprint first appeared. Recent preprints have had less time to acquire a link. Some published articles may be missing a link in the source data.</p>
+      <p>Server totals use each server’s publication report and current-month DOIs from its public API. Category totals use the publication feed.</p>
       <p>Time-based analyses use the public publication feed. They keep one linked outcome per server and preprint DOI, using the earliest available journal date on or after the recorded first posting. Missing or invalid dates contribute no timed event. Category counts and linked categories come from different source feeds and may reflect different assignments. Publication estimates are withheld when the linked count exceeds the reported posting count in a category-year. A current-year category is included when its source report reconciles to the posting counts for that snapshot.</p>
 
       <h2>Follow-up and right censoring</h2>
-      <p>A preprint posted last month has had less time to acquire a journal link than one posted several years ago. The fixed-window rates count dated links observed within 12, 24, or 36 calendar months of first posting. A posting cohort is eligible once every member has had that much time. The headline rate uses eligible posting months for server views and eligible posting years for category views. The annual table requires the entire posting year to mature for each displayed rate.</p>
+      <p>To compare preprints with equal follow-up, fixed-window rates count dated links within 12, 24, or 36 months of first posting. A cohort enters a rate when every preprint in it has had that long to acquire a link. Headline rates use eligible posting months for server views and eligible posting years for category views. The table requires the entire posting year to complete the window.</p>
       <p>Historical denominator counts are aggregated by posting month, or year for categories. The Kaplan–Meier curve uses the time from the end of each cohort period to the data cutoff as the guaranteed follow-up for every member. Events beyond that common limit are censored along with records without a dated event. Events at a censoring time are processed first. The dashboard samples the daily estimate at monthly intervals and shows up to five years. Its 50% crossing is calculated from the full daily curve.</p>
       <p>The observed median and the delay histogram describe only usable dated links. They can shift as older links are backfilled or more recent cohorts mature. The survival estimate and fixed-window rates describe recorded linkage. Their accuracy depends on the source’s matching and date coverage.</p>
 
       <h2>Growth during the AI era</h2>
-      <p>The chart shows monthly year-over-year change by server and marks the public release of ChatGPT on November 30, 2022. The two slopes are least-squares fits to monthly counts over December 2020–November 2022 and December 2022–November 2024. The combined slope uses the same servers with complete data for both windows. A slope of +10 means the fitted monthly count rose by 10 preprints per successive month. The comparison describes changes near that date and does not adjust for other changes in preprint adoption, publishing, or scientific activity.</p>
+      <p>The growth chart compares each month with the same month a year earlier. The combined line uses a fixed set of servers with data for the entire chart and all comparison months. The headline growth figures use servers that cover the two periods shown on each card.</p>
+      <p>The fits show how the monthly count changed over two equal windows. A slope of +10 means the fitted monthly count increased by 10 postings with each passing month. The marker identifies ChatGPT’s public release on November 30, 2022 and provides context for the timing of changes in posting activity.</p>
 
       <h2>Sources</h2>
       <ul>
