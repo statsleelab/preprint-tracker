@@ -15,20 +15,54 @@ export function lastMonthComplete(through) {
   return latest.getUTCDate() === 1;
 }
 
-export function yearOverYear(rows, through) {
-  if (!rows) return [];
-  const lookup = new Map(rows);
+export function completeMonths(rows, through) {
+  const cutoff = through.slice(0, 7);
   const complete = lastMonthComplete(through);
-  return rows.filter(([month]) => month < through.slice(0, 7) || complete)
+  return (rows || []).filter(([month]) => month < cutoff || (month === cutoff && complete));
+}
+
+export function yearOverYear(rows, through) {
+  const months = completeMonths(rows, through);
+  const lookup = new Map(months);
+  return months
     .map(([month, count]) => {
       const previous = lookup.get(`${Number(month.slice(0, 4)) - 1}${month.slice(4)}`);
       return [month, previous > 0 ? count / previous - 1 : null];
     });
 }
 
+export function completeYears(scope) {
+  const lastYear = Number(scope.through.slice(0, 4));
+  const firstMonth = scope.start || scope.monthly?.[0]?.[0];
+  const initialPartial = firstMonth && firstMonth.slice(5, 7) !== '01';
+  const firstYear = initialPartial ? Number(firstMonth.slice(0, 4)) + 1 : -Infinity;
+  return scope.years.filter(([year]) => year >= firstYear &&
+    (year < lastYear || (year === lastYear && scope.through.endsWith('-12-31'))));
+}
+
+export function sharedGrowth(series, priorPeriod) {
+  if (!series.length) return null;
+  const samples = series.map(rows => new Map(rows));
+  const keys = new Set(series.flatMap(rows => rows.map(([key]) => key)));
+  for (const key of [...keys].sort().reverse()) {
+    const prior = priorPeriod(key);
+    const matched = samples.filter(sample => sample.has(key) && sample.has(prior));
+    const count = matched.reduce((sum, sample) => sum + sample.get(key), 0);
+    const baseline = matched.reduce((sum, sample) => sum + sample.get(prior), 0);
+    if (baseline > 0) return { key, prior, rate: count / baseline - 1, sources: matched.length };
+  }
+  return null;
+}
+
+function monthIndex(key) {
+  const [year, month] = key.split('-').map(Number);
+  return year * 12 + month;
+}
+
 export function slope(rows, from, through) {
   const sample = rows.filter(([month]) => month >= from && month <= through);
-  if (sample.length !== 24) return null;
+  const start = monthIndex(from);
+  if (sample.length !== 24 || sample.some(([month], i) => monthIndex(month) !== start + i)) return null;
   const center = (sample.length - 1) / 2;
   const weight = sample.reduce((sum, [, value], i) => sum + (i - center) * value, 0);
   const spread = sample.reduce((sum, _, i) => sum + (i - center) ** 2, 0);

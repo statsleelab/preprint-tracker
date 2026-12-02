@@ -25,11 +25,12 @@
     </div></div>
     <article class="panel">
       <h2>First postings</h2>
-      <p>Each server’s first posted version counts once. A revision does not add to volume. Historical monthly and category counts come from the server’s reports. The daily pipeline reads new and revised records from the public API and counts first versions for the current month through the stated UTC cutoff. The two servers are counted independently. Category scopes follow each server’s own taxonomy.</p>
-      <p>Year-over-year monthly growth compares complete calendar months. Annual growth compares complete calendar years. Current-month and current-year counts can cover partial periods. The annual volume and publication-status views mark partial posting years with an asterisk.</p>
+      <p>For bioRxiv and medRxiv, historical monthly and category counts come from the servers’ reports. The daily pipeline counts first versions from the public API for the current month through the stated UTC cutoff. Subject categories use the two servers’ taxonomies. Postings on different servers are counted separately.</p>
+      <p>arXiv figures are new submissions in its official monthly report through the last complete month. EarthArXiv figures use each OAI-PMH record’s posting date. For ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, and TechRxiv, counts use first versions and unversioned legacy DOI records registered in Crossref. A normalized manuscript DOI counts once. Older Crossref cohorts are backfilled in batches as the sources are refreshed. SSRN uses annual counts of registered posted-content records as some posting dates supply only a year.</p>
+      <p>The server coverage table shows each source’s available period. Crossref figures reflect DOI deposit coverage, and late registrations can revise past counts. Monthly charts show completed calendar months. Growth compares the same servers across complete, matching periods. Asterisks mark partial years.</p>
 
       <h2>Journal links</h2>
-      <p>For server totals, current status uses the server’s publication report grouped by first posting month. Current-month status uses the journal DOI recorded in the API’s preprint details. For category totals, journal links come from the publication feed because category-specific status totals are unavailable. A link can be missing even when the paper has appeared in a journal.</p>
+      <p>Journal linkage, fixed-window publication rates, and delays cover bioRxiv and medRxiv. For their server totals, current status uses each server’s publication report grouped by first posting month. Current-month status uses the journal DOI recorded in the API’s preprint details. Category totals use the publication feed. A journal article can exist without a link in these data.</p>
       <p>Time-based analyses use the public publication feed. They keep one linked outcome per server and preprint DOI, using the earliest available journal date on or after the recorded first posting. Missing or invalid dates contribute no timed event. Category counts and linked categories come from different source feeds and may reflect different assignments. Publication estimates are withheld when the linked count exceeds the reported posting count in a category-year. A current-year category is included when its source report reconciles to the posting counts for that snapshot.</p>
 
       <h2>Follow-up and right censoring</h2>
@@ -38,19 +39,22 @@
       <p>The observed median and the delay histogram describe only usable dated links. They can shift as older links are backfilled or more recent cohorts mature. The survival estimate and fixed-window rates describe recorded linkage. Their accuracy depends on the source’s matching and date coverage.</p>
 
       <h2>Growth during the AI era</h2>
-      <p>The chart shows monthly year-over-year change and marks the public release of ChatGPT on November 30, 2022. The two slopes are least-squares fits to monthly posting counts over December 2020–November 2022 and December 2022–November 2024. A slope of +10 means the fitted monthly count rose by 10 preprints per successive month. The comparison describes how the series changed near that date. It does not adjust for other changes in preprint adoption, publishing, or scientific activity.</p>
+      <p>The chart shows monthly year-over-year change by server and marks the public release of ChatGPT on November 30, 2022. The two slopes are least-squares fits to monthly counts over December 2020–November 2022 and December 2022–November 2024. The combined slope uses the same servers with complete data for both windows. A slope of +10 means the fitted monthly count rose by 10 preprints per successive month. The comparison describes changes near that date and does not adjust for other changes in preprint adoption, publishing, or scientific activity.</p>
 
       <h2>Sources</h2>
       <ul>
         <li>Preprint details, dated journal links, and bioRxiv monthly volume. <a href="https://api.biorxiv.org/">bioRxiv and medRxiv API</a></li>
         <li>Monthly journal-link and annual category reports for both servers, and medRxiv monthly volume. <a href="https://api.biorxiv.org/reporting/home">Rxiv reports</a></li>
+        <li>arXiv new submissions by month. <a href="https://arxiv.org/stats/monthly_submissions">arXiv statistics</a></li>
+        <li>EarthArXiv posting metadata. <a href="https://eartharxiv.github.io/index.html">EarthArXiv OAI-PMH</a></li>
+        <li>Registered posting metadata for ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, SSRN, and TechRxiv. <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a></li>
         <li>Public release date for the contextual milestone. <a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a></li>
       </ul>
     </article>
   </main>
   <footer class="frame footer">
     <div><a href="./">Preprint Tracker dashboard</a></div>
-    <div><a href="data.json">Aggregate JSON</a></div>
+    <div><a href="servers.json">Server volume JSON</a><a href="data.json">Publication JSON</a></div>
   </footer>
 </body>
 </html>

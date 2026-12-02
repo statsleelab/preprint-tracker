@@ -35,6 +35,10 @@ function linePath(values, x, y, step) {
   return path;
 }
 
+export function pointBand(position, binWidth, left, right) {
+  return [Math.max(left, position - binWidth / 2), Math.min(right, position + binWidth / 2)];
+}
+
 export function emptyChart(container, reason) {
   delete container.chart;
   const message = document.createElement('p');
@@ -42,6 +46,8 @@ export function emptyChart(container, reason) {
   message.textContent = reason;
   container.replaceChildren(message);
   container.removeAttribute('tabindex');
+  container.removeAttribute('aria-label');
+  container.removeAttribute('role');
   container.onkeydown = null;
   container.onblur = null;
 }
@@ -57,14 +63,16 @@ export function drawChart(container, spec) {
 
   const width = container.clientWidth;
   if (width < 80) return;
-  const padding = { left: 49, right: 16, top: milestone ? 34 : 16, bottom: 31 };
+  const values = series.flatMap(line => line.values.filter(value => value !== null));
+  const stacked = labels.map((_, i) => series.reduce((sum, line) => sum + (line.values[i] || 0), 0));
+  const levels = ticks || axis(bar ? stacked : values);
+  const axisWidth = Math.max(...levels.map(value => tickFormat(value).length)) * 7 + 15;
+  const padding = { left: Math.min(Math.max(42, axisWidth), width - 36),
+    right: 16, top: milestone?.index >= 0 ? 34 : 16, bottom: 31 };
   const plot = { width: width - padding.left - padding.right, height: height - padding.top - padding.bottom };
   const bottom = height - padding.bottom;
   const binWidth = plot.width / (bar ? labels.length : Math.max(1, labels.length - 1));
   const x = i => padding.left + binWidth * (i + (bar || labels.length === 1 ? 0.5 : 0));
-  const values = series.flatMap(line => line.values.filter(value => value !== null));
-  const stacked = labels.map((_, i) => series.reduce((sum, line) => sum + (line.values[i] || 0), 0));
-  const levels = ticks || axis(bar ? stacked : values);
   const low = levels[0];
   const high = levels.at(-1);
   const y = value => padding.top + plot.height * (1 - (value - low) / (high - low));
@@ -85,17 +93,22 @@ export function drawChart(container, spec) {
       class: value === 0 ? 'grid baseline' : 'grid' }, svg);
     node('text', { x: padding.left - 8, y: y(value) + 4, 'text-anchor': 'end' }, svg, tickFormat(value));
   }
-  const tickSpace = Math.max(1, Math.floor(plot.width / 60));
+  const tickSpace = Math.max(1, Math.floor(plot.width / 70));
   const interval = Math.ceil(labels.length / tickSpace);
-  let lastTick = -Infinity;
+  let previousRight = -Infinity;
+  const lastIndex = labels.length - 1;
+  const lastWidth = labels[lastIndex].tick.length * 7;
+  const lastLeft = x(lastIndex) - (bar ? lastWidth / 2 : lastWidth);
   labels.forEach((label, i) => {
-    const last = i === labels.length - 1;
-    if ((i % interval === 0 && (last || x(labels.length - 1) - x(i) > 50)) ||
-         (last && x(i) - lastTick > 38)) {
-      node('text', { x: x(i), y: bottom + 22, 'text-anchor': i === 0 && !bar ? 'start' : last && !bar ? 'end' : 'middle' },
-        svg, label.tick);
-      lastTick = x(i);
-    }
+    const last = i === lastIndex;
+    if (!last && i % interval !== 0) return;
+    const anchor = last && !bar ? 'end' : i === 0 && !bar ? 'start' : 'middle';
+    const labelWidth = label.tick.length * 7;
+    const labelLeft = x(i) - (anchor === 'middle' ? labelWidth / 2 : anchor === 'end' ? labelWidth : 0);
+    const labelRight = labelLeft + labelWidth;
+    if (labelLeft < previousRight + 8 || (!last && labelRight + 8 > lastLeft)) return;
+    node('text', { x: x(i), y: bottom + 22, 'text-anchor': anchor }, svg, label.tick);
+    previousRight = labelRight;
   });
 
   if (bar) {
@@ -106,7 +119,8 @@ export function drawChart(container, spec) {
         const value = line.values[i];
         if (value > 0) {
           node('rect', { x: x(i) - barWidth / 2, y: y(base + value), width: barWidth,
-            height: y(base) - y(base + value), fill: line.color, opacity: labels[i].partial ? 0.55 : 1 }, svg);
+            height: y(base) - y(base + value), fill: line.color,
+            opacity: (line.partial?.[i] ?? labels[i].partial) ? 0.55 : 1 }, svg);
           base += value;
         }
       }
@@ -117,7 +131,7 @@ export function drawChart(container, spec) {
       const last = line.values.findLastIndex(value => value !== null);
       if (first < 0) continue;
       const path = linePath(line.values, x, y, stepped);
-      if (line.area && first < last) {
+      if (line.area && first < last && line.values.slice(first, last + 1).every(value => value !== null)) {
         node('path', { d: `${path}L${x(last)},${bottom}L${x(first)},${bottom}Z`,
           fill: line.color, opacity: 0.10 }, svg);
       }
@@ -138,11 +152,10 @@ export function drawChart(container, spec) {
   }
 
   let active = -1;
-  const hits = labels.map((_, i) => node('rect', {
-    x: Math.max(padding.left, x(i) - binWidth / 2), y: padding.top,
-    width: Math.min(binWidth, width - padding.right - Math.max(padding.left, x(i) - binWidth / 2)),
-    height: plot.height, class: 'hit',
-  }, svg));
+  const hits = labels.map((_, i) => {
+    const [left, right] = pointBand(x(i), binWidth, padding.left, width - padding.right);
+    return node('rect', { x: left, y: padding.top, width: right - left, height: plot.height, class: 'hit' }, svg);
+  });
 
   function show(index) {
     if (active >= 0) hits[active].classList.remove('active');
@@ -150,7 +163,8 @@ export function drawChart(container, spec) {
     hits[active].classList.add('active');
     const details = series.filter(line => line.values[index] !== null)
       .map(line => `${line.label} ${format(line.values[index])}`);
-    tooltip.textContent = [labels[index].full, ...details, labels[index].extra].filter(Boolean).join(' · ');
+    tooltip.textContent = [labels[index].full, ...details, labels[index].extra ||
+      (details.length ? '' : 'Data unavailable')].filter(Boolean).join(' · ');
     tooltip.hidden = false;
     tooltip.style.left = `${Math.max(0, Math.min(x(index) + 6, width - tooltip.offsetWidth))}px`;
   }
@@ -159,8 +173,13 @@ export function drawChart(container, spec) {
     active = -1;
     tooltip.hidden = true;
   }
-  hits.forEach((hit, i) => hit.addEventListener('pointerenter', () => show(i)));
-  svg.addEventListener('pointerleave', clear);
+  hits.forEach((hit, i) => {
+    hit.addEventListener('pointerenter', () => show(i));
+    hit.addEventListener('pointerdown', () => show(i));
+  });
+  svg.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') clear();
+  });
   container.onblur = clear;
   container.onkeydown = event => {
     if (event.key === 'Escape') clear();

@@ -45,13 +45,13 @@ h1 { font-weight: 710; letter-spacing: -.055em; font-size: clamp(2.5rem, 5vw, 4.
 .filters { display: flex; flex-wrap: wrap; gap: 1rem 1.65rem; padding: 1rem 1.2rem; background: #e8efed; border: 1px solid #d8e4df; border-radius: var(--radius); }
 .control-label { display: block; color: var(--muted); margin-bottom: .32rem; font-size: .875rem; font-weight: 650; }
 .segments { display: flex; align-items: stretch; padding: .2rem; border-radius: .48rem; background: #edf2f1; border: 1px solid var(--line); width: fit-content; }
-.filters .segments { background: #f4f7f6; }
 .segments button { padding: .39rem .7rem; border-radius: .3rem; border: 1px solid transparent; font-size: .875rem; font-weight: 650; background: transparent; color: #40565b; white-space: nowrap; }
 .segments button:hover:not(:disabled) { color: var(--teal); background: #f4faf8; }
 .segments button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: #cbdad7; box-shadow: 0 1px 2px #163c3514; }
 .segments button:disabled { opacity: .47; cursor: default; }
 .field-control { min-width: min(100%, 16rem); }
 select { width: 100%; max-width: 25rem; min-height: 2.6rem; padding: .4rem 2.2rem .4rem .72rem; border: 1px solid #cbdad7; border-radius: .45rem; color: var(--ink); background: var(--paper); appearance: none; font-size: .875rem; }
+select:disabled { opacity: .6; }
 .field-control { position: relative; }
 .field-control::after { content: ""; position: absolute; right: .9rem; bottom: 1.05rem; width: .48rem; height: .48rem; border-right: 2px solid #53696b; border-bottom: 2px solid #53696b; transform: rotate(45deg); pointer-events: none; }
 section { margin-top: 2.35rem; scroll-margin-top: 1rem; }

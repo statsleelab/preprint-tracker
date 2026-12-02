@@ -1,6 +1,6 @@
 # Preprint Tracker
 
-Preprint Tracker is a static research dashboard for first postings and reported journal links on bioRxiv and medRxiv. It shows annual, monthly, and cumulative volume, comparable year-over-year growth, publication status, 1/2/3-year rates, observed delays, and right-censored survival. The AI-era view marks November 2022 and compares equal windows around it.
+Preprint Tracker compares posting volume across 11 preprint servers. Journal publication rates, delays, and right-censored survival use the bioRxiv and medRxiv publication feeds. The AI-era view marks November 2022 and compares equal windows around it.
 
 ## Run locally
 
@@ -17,6 +17,7 @@ Open [the local dashboard](http://localhost:8000/). The committed snapshot loads
 ```sh
 python3 -m tracker.refresh
 python3 -m tracker.validate docs/data.json
+python3 -m tracker.extended
 python3 -m unittest discover -s tests
 npm test
 ```
@@ -24,6 +25,8 @@ npm test
 The default cutoff is yesterday in UTC. The update fetches recent preprint details and current monthly, category, and publication reports. It scans the API’s journal-date feed over a rolling 45-day window and rotates through older publication months to pick up links added after their journal publication date. It caches completed date ranges and keeps daily preprint records from the start of tracking. The live snapshot is written only after the new feed windows and source reports validate. A failed workflow leaves the previous published snapshot in place.
 
 Run `python3 -m tracker.refresh --offline` to reproduce the committed aggregate file from the cached reports and API windows without network access.
+
+The extended series uses arXiv's monthly submission report, EarthArXiv's metadata feed, and Crossref records for seven other servers. New Crossref histories can start with recent months and expand in three-month batches on daily runs. Each server's coverage is shown on the dashboard. If an extended source refresh fails, its last successful counts and coverage date are retained. Run `python3 -m tracker.extended --offline` to rebuild its aggregate file from the committed cache.
 
 For a fresh historical bootstrap of the dated-link feed, run the following with the desired last completed date, then run the regular refresh. Each successful month is cached, so an interrupted bootstrap can resume.
 
@@ -38,6 +41,7 @@ An older rebuild needs its own cache, state, and output paths. The live source c
 - `tracker/reports.py` reads the source count reports.
 - `tracker/analysis.py` computes cohort statistics from those inputs.
 - `tracker/refresh.py` orchestrates updates and exports `docs/data.json`.
+- `tracker/extended.py` combines the additional posting totals in `docs/servers.json`.
 - `docs/` renders the committed aggregates and contains the [methodology page](docs/methodology.html).
 
 ## GitHub Pages
