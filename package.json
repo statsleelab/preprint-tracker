@@ -1,0 +1,9 @@
+{
+  "name": "preprint-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tracker/serve.mjs",
+    "test": "node --test"
+  }
+}

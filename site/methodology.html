@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Preprint Tracker counts postings, journal links, and time to publication.">
+  <title>Methodology · Preprint Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Preprint Tracker</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#volume">Volume</a>
+        <a href="index.html#publication">Publication</a>
+        <a href="methodology.html" aria-current="page">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame prose">
+    <div class="intro"><div>
+      <h1>Methodology</h1>
+      <p>How the dashboard counts postings and follows them to journal publication.</p>
+    </div></div>
+    <article class="panel">
+      <h2>First postings</h2>
+      <p>Each server’s first posted version counts once. A revision does not add to volume. Historical monthly and category counts come from the server’s reports. The daily pipeline reads new and revised records from the public API and counts first versions for the current month through the stated UTC cutoff. The two servers are counted independently. Category scopes follow each server’s own taxonomy.</p>
+      <p>Year-over-year monthly growth compares complete calendar months. Annual growth compares complete calendar years. Current-month and current-year counts can cover partial periods. The annual volume and publication-status views mark partial posting years with an asterisk.</p>
+
+      <h2>Journal links</h2>
+      <p>For server totals, current status uses the server’s publication report grouped by first posting month. Current-month status uses the journal DOI recorded in the API’s preprint details. For category totals, journal links come from the publication feed because category-specific status totals are unavailable. A link can be missing even when the paper has appeared in a journal.</p>
+      <p>Time-based analyses use the public publication feed. They keep one linked outcome per server and preprint DOI, using the earliest available journal date on or after the recorded first posting. Missing or invalid dates contribute no timed event. Category counts and linked categories come from different source feeds and may reflect different assignments. Publication estimates are withheld when the linked count exceeds the reported posting count in a category-year. A current-year category is included when its source report reconciles to the posting counts for that snapshot.</p>
+
+      <h2>Follow-up and right censoring</h2>
+      <p>A preprint posted last month has had less time to acquire a journal link than one posted several years ago. The fixed-window rates count dated links observed within 12, 24, or 36 calendar months of first posting. A posting cohort is eligible once every member has had that much time. The headline rate uses eligible posting months for server views and eligible posting years for category views. The annual table requires the entire posting year to mature for each displayed rate.</p>
+      <p>Historical denominator counts are aggregated by posting month, or year for categories. The Kaplan–Meier curve uses the time from the end of each cohort period to the data cutoff as the guaranteed follow-up for every member. Events beyond that common limit are censored along with records without a dated event. Events at a censoring time are processed first. The dashboard samples the daily estimate at monthly intervals and shows up to five years. Its 50% crossing is calculated from the full daily curve.</p>
+      <p>The observed median and the delay histogram describe only usable dated links. They can shift as older links are backfilled or more recent cohorts mature. The survival estimate and fixed-window rates describe recorded linkage. Their accuracy depends on the source’s matching and date coverage.</p>
+
+      <h2>Growth during the AI era</h2>
+      <p>The chart shows monthly year-over-year change and marks the public release of ChatGPT on November 30, 2022. The two slopes are least-squares fits to monthly posting counts over December 2020–November 2022 and December 2022–November 2024. A slope of +10 means the fitted monthly count rose by 10 preprints per successive month. The comparison describes how the series changed near that date. It does not adjust for other changes in preprint adoption, publishing, or scientific activity.</p>
+
+      <h2>Sources</h2>
+      <ul>
+        <li>Preprint details, dated journal links, and bioRxiv monthly volume. <a href="https://api.biorxiv.org/">bioRxiv and medRxiv API</a></li>
+        <li>Monthly journal-link and annual category reports for both servers, and medRxiv monthly volume. <a href="https://api.biorxiv.org/reporting/home">Rxiv reports</a></li>
+        <li>Public release date for the contextual milestone. <a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="frame footer">
+    <div><a href="./">Preprint Tracker dashboard</a></div>
+    <div><a href="data.json">Aggregate JSON</a></div>
+  </footer>
+</body>
+</html>

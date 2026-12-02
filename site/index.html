@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track first postings and journal publication across bioRxiv and medRxiv.">
+  <meta name="theme-color" content="#f4f7f6">
+  <title>Preprint Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Preprint Tracker</a>
+      <nav aria-label="Main navigation">
+        <a href="#volume">Volume</a>
+        <a href="#publication">Publication</a>
+        <a href="methodology.html">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <div class="intro">
+      <div>
+        <h1>The preprint pipeline</h1>
+        <p>How many preprints are posted, and what happens after they are shared?</p>
+      </div>
+      <div class="freshness">
+        <span><span class="status-dot" aria-hidden="true"></span>Last updated <time id="updated">—</time></span>
+        <span id="coverage"></span>
+      </div>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to view the dashboard. <a href="data.json">Download the aggregate data</a>.</p></noscript>
+    <p id="load-status" class="notice" role="status">Loading the latest snapshot…</p>
+    <div id="dashboard" hidden>
+      <div class="filters">
+        <div>
+          <span class="control-label" id="server-label">Preprint server</span>
+          <div class="segments" id="servers" role="group" aria-labelledby="server-label">
+            <button type="button" data-server="all" aria-pressed="true">All servers</button>
+            <button type="button" data-server="biorxiv" aria-pressed="false">bioRxiv</button>
+            <button type="button" data-server="medrxiv" aria-pressed="false">medRxiv</button>
+          </div>
+        </div>
+        <div class="field-control">
+          <label class="control-label" for="field">Subject category</label>
+          <select id="field"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <section id="volume" aria-labelledby="volume-heading">
+        <div class="section-heading">
+          <h2 id="volume-heading">Posting volume</h2>
+          <p>First versions counted once per preprint server.</p>
+        </div>
+        <div class="metrics" id="volume-metrics"></div>
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3 id="volume-title">Preprints by year</h3>
+              <p id="volume-description"></p>
+            </div>
+            <div class="segments" id="periods" role="group" aria-label="Volume view">
+              <button type="button" data-mode="annual" aria-pressed="true">Annual</button>
+              <button type="button" data-mode="monthly" aria-pressed="false">Monthly</button>
+              <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+            </div>
+          </div>
+          <div class="legend" id="volume-legend"></div>
+          <div class="chart" id="volume-chart"></div>
+        </article>
+        <article class="panel growth-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Preprint growth during the AI era</h3>
+              <p>Year-over-year changes in monthly postings, with November 2022 marked for context.</p>
+            </div>
+          </div>
+          <div class="chart" id="growth-chart"></div>
+          <div class="growth-summary" id="growth-summary"></div>
+          <p id="growth-note" class="chart-note"></p>
+        </article>
+      </section>
+      <section id="publication" aria-labelledby="publication-heading">
+        <div class="section-heading">
+          <h2 id="publication-heading">From preprint to journal</h2>
+          <p>Source-reported journal links and publication delays by posting cohort.</p>
+        </div>
+        <p id="publication-unavailable" class="notice" hidden>Publication estimates are unavailable for this category because the source reports disagree on cohort membership.</p>
+        <div id="publication-content">
+          <div class="metrics" id="publication-metrics"></div>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Journal links by posting year</h3>
+                <p id="status-description"></p>
+              </div>
+            </div>
+            <div class="legend" id="status-legend"></div>
+            <div class="chart" id="status-chart"></div>
+          </article>
+          <div class="split">
+            <article class="panel">
+              <div class="panel-heading"><div>
+                <h3>Time without a journal link</h3>
+                <p>Kaplan–Meier estimate with right censoring, up to five years.</p>
+              </div></div>
+              <div class="chart" id="survival-chart"></div>
+              <p class="chart-note" id="survival-note"></p>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div>
+                <h3>Observed publication delays</h3>
+                <p>Months from first posting to journal publication among dated links.</p>
+              </div></div>
+              <div class="chart" id="delay-chart"></div>
+              <p class="chart-note" id="delay-note"></p>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-heading"><div>
+              <h3>Publication within a fixed window</h3>
+              <p>Each rate uses a posting year with enough follow-up for the full cohort.</p>
+            </div></div>
+            <div class="metrics fixed-metrics" id="fixed-metrics" aria-label="Overall rates in eligible cohorts"></div>
+            <div class="table-wrap" tabindex="0" aria-label="Scrollable publication cohort table">
+              <table>
+                <thead><tr>
+                  <th scope="col">Posting year</th>
+                  <th scope="col">Preprints</th>
+                  <th scope="col">With link</th>
+                  <th scope="col">Within 1 year</th>
+                  <th scope="col">Within 2 years</th>
+                  <th scope="col">Within 3 years</th>
+                </tr></thead>
+                <tbody id="cohorts"></tbody>
+              </table>
+            </div>
+            <p class="chart-note">A dash marks a cohort that has yet to complete the observation window. Use fixed-window rates to compare cohorts.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="frame footer">
+    <div>Data from <a href="https://www.biorxiv.org/">bioRxiv</a> and <a href="https://www.medrxiv.org/">medRxiv</a></div>
+    <div><a href="methodology.html">Methodology and sources</a><a href="data.json">Aggregate JSON</a></div>
+  </footer>
+</body>
+</html>
