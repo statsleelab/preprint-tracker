@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How Preprint Tracker counts postings, journal links, and time to publication.">
   <title>Methodology · Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="top">
@@ -34,6 +34,15 @@
       <p>The server table lists the coverage dates. Counts can change as older records are registered or added.</p>
       <p>The monthly volume and growth charts use complete calendar months. Cumulative counts can include a month in progress. An asterisk marks partial annual coverage, and a blank year shows missing source data.</p>
 
+      <h2 id="comparable">Which servers enter the combined totals</h2>
+      <p>The combined chart, totals, and growth figures use only servers whose collected history is complete and current. A server is left out of the combined view when any of the following applies. It still has its own view and its row in the coverage table.</p>
+      <ul>
+        <li><strong>Late start.</strong> The collected history begins after the year the server opened. This applies to Crossref sources whose earlier records have not been collected yet. Adding them to a combined total would show the start of collection as growth.</li>
+        <li><strong>DOI registration counts.</strong> SSRN counts are Crossref DOI registrations grouped by posting year. They stay between about 12,000 and 20,000 a year from 2008 through 2020, then rise to more than 260,000 by 2025. We read that as wider DOI registration in addition to more postings, and we have not verified how much each contributes.</li>
+        <li><strong>Stalled feed.</strong> The newest record is more than 45 days older than the date we last queried the source.</li>
+      </ul>
+      <p>The “All tracked” option shows every server together with a caution. Growth figures keep using the comparable servers in both options.</p>
+
       <h2 id="cross-posting">Cross-posting across servers</h2>
       <p>The same manuscript can appear on multiple servers. Each posting contributes to its server’s count and to the combined total.</p>
       <p>In a one-time audit of <strong>51,751 June 2026 postings</strong> across nine servers, 88 manuscripts appeared on multiple servers. Those manuscripts accounted for 89 additional postings, or <strong>0.17% of the audited total</strong>.</p>
@@ -49,9 +58,13 @@
       <p>Historical denominator counts are aggregated by posting month, or year for categories. The Kaplan–Meier curve uses the time from the end of each cohort period to the data cutoff as the guaranteed follow-up for every member. Events beyond that common limit are censored along with records without a dated event. Events at a censoring time are processed first. The dashboard samples the daily estimate at monthly intervals and shows up to five years. Its 50% crossing is calculated from the full daily curve.</p>
       <p>The observed median and the delay histogram describe only usable dated links. They can shift as older links are backfilled or more recent cohorts mature. The survival estimate and fixed-window rates describe recorded linkage. Their accuracy depends on the source’s matching and date coverage.</p>
 
-      <h2>Growth during the AI era</h2>
-      <p>The growth chart compares each month with the same month a year earlier. The combined line uses a fixed set of servers with data for the entire chart and all comparison months. The monthly growth card shows the latest point on that line. The annual growth card uses servers that cover both full years shown.</p>
-      <p>The fits show how the monthly count changed over two equal windows. A slope of +10 means the fitted monthly count increased by 10 postings with each passing month. The marker identifies ChatGPT’s public release on November 30, 2022 and provides context for the timing of changes in posting activity.</p>
+      <h2 id="growth">Year-over-year growth</h2>
+      <p>The growth chart compares each month with the same month a year earlier. The combined line uses a fixed set of comparable servers with data for the entire chart and all comparison months. The monthly growth card shows the latest point on that line. The annual growth card uses comparable servers that cover both full years shown.</p>
+      <p>The combined line is a sum, so the largest server drives it. The note under the chart reports that server’s share of the latest month. On bioRxiv and medRxiv, postings surged during the pandemic, and 19 of the 21 months from April 2021 through December 2022 fell below the same month a year earlier. Those two servers are a small part of the combined line, so the effect shows mainly in their own views.</p>
+      <p>An optional marker shows ChatGPT’s public release on November 30, 2022. It gives a date for reference. The chart does not adjust for other influences on posting activity and does not estimate the effect of any event.</p>
+
+      <h2 id="linkage-trend">Lower linkage in recent cohorts</h2>
+      <p>The fixed-window rates fall for recent posting years. When the latest eligible cohort’s one-year rate is at least five percentage points below the median of the earlier cohorts with 1,000 or more preprints, the dashboard reports both figures. It does not explain the difference. The earlier cohorts include the 2020 and 2021 pandemic postings, which were linked to journals at a high rate on medRxiv. Slower publication, links that the source has not yet matched, and changes in what is posted would all produce the same pattern. We have not checked the recent cohorts against an independent sample.</p>
 
       <h2>Sources</h2>
       <ul>
@@ -62,10 +75,21 @@
         <li>Registered posting metadata for ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, SSRN, and TechRxiv. <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a></li>
         <li>Public release date for the contextual milestone. <a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a></li>
       </ul>
+
+      <h2 id="cite">Cite and reuse</h2>
+      <p>The aggregate counts in <a href="servers.json">servers.json</a> and <a href="data.json">data.json</a> are available under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> license. The underlying records remain subject to each source’s terms. The repository’s <a href="https://github.com/statsleelab/preprint-tracker/blob/main/LICENSE-DATA.md">LICENSE-DATA.md</a> has the notice.</p>
+      <p>Suggested citation, with the date of the snapshot you used:</p>
+      <p class="citation">The Lee Lab. Preprint Tracker. https://statsleelab.github.io/preprint-tracker/ (snapshot of <em>date</em>).</p>
+      <p>Downloaded CSV files carry the snapshot date in their names. Rates are written as percentages and periods as years or <code>YYYY-MM</code> months.</p>
+      <p>The data pipeline and site are in the <a href="https://github.com/statsleelab/preprint-tracker">GitHub repository</a>. Report a wrong count or a missing server in the <a href="https://github.com/statsleelab/preprint-tracker/issues">issue tracker</a>.</p>
     </article>
   </main>
   <footer class="frame footer">
-    <div><a href="./">Preprint Tracker dashboard</a></div>
+    <div>
+      <a href="./">Preprint Tracker dashboard</a>
+      <span>Maintained by <a href="https://github.com/statsleelab">The Lee Lab</a></span>
+      <a href="https://github.com/statsleelab/preprint-tracker">Source code</a>
+    </div>
     <div><a href="servers.json">Server volume JSON</a><a href="data.json">Publication JSON</a></div>
   </footer>
 </body>

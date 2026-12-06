@@ -1,6 +1,7 @@
 import { drawChart, emptyChart } from './charts.js';
-import { calendarYears, compact, completeMonths, completeYears, fixedMonthlyCohort, lastMonthComplete,
-  monthName, number, percent, sameMonthLastYear, sharedGrowth, signedPercent, slope, yearOverYear } from './metrics.js?v=2';
+import { calendarYears, chartTable, compact, completeMonths, completeYears, coverageIssues, fieldLabel, fixedMonthlyCohort,
+  lastMonthComplete, monthName, number, percent, rateDecline, sameMonthLastYear, sharedGrowth, signedPercent,
+  toCsv, yearOverYear } from './metrics.js?v=4';
 
 const $ = id => document.getElementById(id);
 const colors = {
@@ -11,13 +12,17 @@ const colors = {
 };
 const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const date = value => dateFormat.format(new Date(`${value}T00:00:00Z`));
-const signed = new Intl.NumberFormat('en', { maximumFractionDigits: 1, signDisplay: 'exceptZero' }).format;
 const ratio = ([hits, eligible]) => eligible ? percent(hits / eligible) : '—';
 let snapshot;
 let scopes;
 let serverScopes;
+let comparable;
 let server = 'all';
 let mode = 'annual';
+let serverSet = 'comparable';
+let milestone = false;
+const issuesFor = scope => coverageIssues(scope, snapshot.through);
+const names = list => new Intl.ListFormat('en').format(list.map(source => source.label));
 
 function el(tag, content, className) {
   const element = document.createElement(tag);
@@ -26,8 +31,8 @@ function el(tag, content, className) {
   return element;
 }
 
-function metric(label, value, context) {
-  const card = el('div', undefined, 'metric');
+function metric(label, value, context, flagged) {
+  const card = el('div', undefined, flagged ? 'metric flagged' : 'metric');
   card.append(el('div', label, 'label'), el('strong', value), el('small', context));
   return card;
 }
@@ -45,11 +50,30 @@ function legend(container, series) {
 
 function yearLabel(year, scope) {
   const partial = year === Number(scope.through.slice(0, 4)) && !scope.through.endsWith('-12-31');
-  return { tick: `${year}${partial ? '*' : ''}`, full: `${year}${partial ? ' to date' : ''}`, partial };
+  return { key: year, tick: `${year}${partial ? '*' : ''}`, full: `${year}${partial ? ' to date' : ''}`, partial };
 }
 
 function optionsFor(scope) {
-  return scope.id === 'all' ? serverScopes : [scope];
+  if (scope.id !== 'all') return [scope];
+  return serverSet === 'all' ? serverScopes : comparable;
+}
+
+function issueText(scope, issue) {
+  if (issue.kind === 'backfill') {
+    return `Counts begin in ${monthName(issue.start.slice(0, 7))}. Earlier postings have not been collected yet; the server opened in ${issue.launched}.`;
+  }
+  if (issue.kind === 'registration') {
+    return 'Counts are Crossref DOI registrations. The steep rise after 2020 probably reflects wider DOI registration as well as more postings.';
+  }
+  return `No new records since ${date(scope.through)}. The source feed appears to have stopped updating.`;
+}
+
+function issueBadge(scope, issue) {
+  const label = issue.kind === 'backfill' ? `From ${monthName(issue.start.slice(0, 7))} only`
+    : issue.kind === 'registration' ? 'DOI registrations' : 'Not updating';
+  const badge = el('span', label, 'badge warn');
+  badge.title = issueText(scope, issue);
+  return badge;
 }
 
 function seriesColor(source) {
@@ -63,10 +87,10 @@ function isPartialYear(year, source) {
 }
 
 function volumeLabel(key, sources, byYear) {
-  if (!byYear) return { tick: monthName(key), full: monthName(key) };
+  if (!byYear) return { key, tick: monthName(key), full: monthName(key) };
   const partial = sources.some(source => isPartialYear(key, source));
-  return partial ? { tick: `${key}*`, full: `${key} · partial coverage`, partial } :
-    { tick: String(key), full: String(key) };
+  return partial ? { key, tick: `${key}*`, full: `${key} · partial coverage`, partial } :
+    { key, tick: String(key), full: String(key) };
 }
 
 function unionKeys(series) {
@@ -81,7 +105,9 @@ function sumPeriods(series) {
   return [...totals].sort(([left], [right]) => left < right ? -1 : 1);
 }
 
-function monthlyGrowthCohort(scope, sources, monthRows) {
+function growthCohort(scope) {
+  const sources = (scope.id === 'all' ? comparable : [scope]).filter(source => source.monthly);
+  const monthRows = sources.map(source => completeMonths(source.monthly, source.through));
   if (scope.id !== 'all') return { sources, rows: monthRows[0] || [] };
   const latest = monthRows.map(rows => rows.at(-1)?.[0] || '').sort().at(-1);
   if (!latest) return { sources: [], rows: [] };
@@ -90,34 +116,52 @@ function monthlyGrowthCohort(scope, sources, monthRows) {
 }
 
 function renderVolume(scope) {
+  const combined = scope.id === 'all';
   const sources = optionsFor(scope);
   const annualRows = sources.map(source => source.years.map(row => row.slice(0, 2)));
   const monthlySources = sources.filter(source => source.monthly);
   const monthRows = monthlySources.map(source => completeMonths(source.monthly, source.through));
-  const yearly = sharedGrowth(sources.map(completeYears), year => year - 1);
-  const monthCohort = monthlyGrowthCohort(scope, monthlySources, monthRows);
+  const yearly = sharedGrowth((combined ? comparable : sources).map(completeYears), year => year - 1);
+  const monthCohort = growthCohort(scope);
   const monthly = sharedGrowth([monthCohort.rows], sameMonthLastYear);
   const totals = sumPeriods(annualRows);
   const [lastYear, thisYear] = totals.at(-1);
   const total = totals.reduce((sum, [, count]) => sum + count, 0);
   const firstYear = totals[0][0];
-  const comparing = count => scope.id === 'all' ? ` · ${count} servers` : '';
+  const comparing = count => combined ? ` · ${count} servers` : '';
+  const limited = serverScopes.length - comparable.length;
+  const issues = combined ? [] : issuesFor(scope);
+  const flag = issues.length ? ' · see the coverage note' : '';
 
-  $('volume-scope').textContent = scope.id === 'all'
-    ? 'The totals count each server’s records. A paper posted on two servers appears in both.'
+  $('server-set').hidden = !combined;
+  for (const button of $('server-set').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.set === serverSet));
+  }
+  $('volume-caveat').hidden = combined ? serverSet !== 'all' : !issues.length;
+  $('volume-caveat').textContent = combined
+    ? `Coverage differs by server, so this view mixes posting activity with the date each history starts. ${limited} of ${serverScopes.length} servers are left out of the comparable totals; the coverage table says why. Growth figures use only ${names(comparable)}.`
+    : issues.map(issue => issueText(scope, issue)).join(' ');
+  $('volume-scope').textContent = combined
+    ? serverSet === 'all'
+      ? 'Every tracked server. A paper posted on two servers appears in both.'
+      : `Combined totals use the ${comparable.length} servers with complete, current coverage: ${names(comparable)}.`
     : scope.source === 'Crossref'
       ? 'Counts use the posting metadata registered in Crossref.'
       : scope.id === 'arxiv'
         ? 'New submissions from the official arXiv monthly report.'
         : 'One count per first posting in the selected scope.';
   $('volume-metrics').replaceChildren(
-    metric('Tracked postings', number(total), `Since ${firstYear}`),
+    metric('Tracked postings', number(total), !combined ? `Since ${firstYear}`
+      : serverSet === 'all' ? `All ${sources.length} servers · coverage varies`
+        : `${sources.length} servers with full coverage · since ${firstYear}`),
     metric(`Posted in ${lastYear}`, number(thisYear),
-      scope.id === 'all' ? 'Through each server’s coverage date' : `Through ${date(scope.through)}`),
+      combined ? `${sources.length} servers · through each coverage date` : `Through ${date(scope.through)}`),
     metric('Annual growth', yearly ? signedPercent(yearly.rate) : '—',
-      yearly ? `${yearly.key} vs. ${yearly.prior}${comparing(yearly.sources)}` : 'Two complete years required'),
+      yearly ? `${yearly.key} vs. ${yearly.prior}${comparing(yearly.sources)}${flag}` : 'Two complete years required',
+      yearly && issues.length),
     metric('Monthly growth vs. last year', monthly ? signedPercent(monthly.rate) : '—',
-      monthly ? `${monthName(monthly.key)} vs. ${monthName(monthly.prior)}${comparing(monthCohort.sources.length)}` : 'No matching months'),
+      monthly ? `${monthName(monthly.key)} vs. ${monthName(monthly.prior)}${comparing(monthCohort.sources.length)}${flag}` : 'No matching months',
+      monthly && issues.length),
   );
 
   for (const button of $('periods').querySelectorAll('button')) {
@@ -125,7 +169,7 @@ function renderVolume(scope) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }
 
-  const monthlyCumulative = mode === 'cumulative' && scope.id !== 'all' &&
+  const monthlyCumulative = mode === 'cumulative' && !combined &&
     scope.monthly?.reduce((sum, [, count]) => sum + count, 0) === total;
   const byYear = mode !== 'monthly' && !monthlyCumulative;
   const chartSources = byYear ? sources : monthlySources;
@@ -146,7 +190,9 @@ function renderVolume(scope) {
   if (mode === 'cumulative') {
     let running = 0;
     const values = cumulativeRows.map(([, count]) => count === null ? null : (running += count));
-    series = [{ label: scope.label, color: seriesColor(scope), values, area: true }];
+    const label = !combined ? scope.label
+      : serverSet === 'all' ? `All ${sources.length} tracked servers` : `${sources.length} comparable servers`;
+    series = [{ label, color: seriesColor(scope), values, area: true }];
   } else {
     const lookups = (byYear ? annualRows : monthRows).map(rows => new Map(rows));
     series = chartSources.map((source, i) => ({
@@ -169,25 +215,22 @@ function renderVolume(scope) {
   [$('volume-title').textContent, $('volume-description').textContent] = titles[mode];
   legend($('volume-legend'), series);
   drawChart($('volume-chart'), { labels, series, aria: titles[mode][0], bar: mode === 'annual',
-    format: number, tickFormat: compact });
+    format: number, tickFormat: compact, periodName: typeof periods[0] === 'number' ? 'year' : 'month' });
 }
 
 function renderGrowth(scope) {
   const chart = $('growth-chart');
-  const summary = $('growth-summary');
   const coverage = $('growth-note');
-  summary.replaceChildren();
   $('growth-legend').replaceChildren();
   coverage.textContent = '';
 
-  const sources = optionsFor(scope).filter(source => source.monthly);
-  if (!sources.length) {
+  const combined = scope.id === 'all';
+  const cohort = growthCohort(scope);
+  $('milestone').disabled = true;
+  if (!cohort.sources.length) {
     emptyChart(chart, 'Choose a server with monthly counts to see year-over-year growth.');
     return;
   }
-  const combined = scope.id === 'all';
-  const months = sources.map(source => completeMonths(source.monthly, source.through));
-  const cohort = monthlyGrowthCohort(scope, sources, months);
   const rows = cohort.rows;
   const growth = yearOverYear(rows).filter(([month]) => month >= '2020-12');
   const first = growth.findIndex(([, rate]) => rate !== null);
@@ -198,8 +241,10 @@ function renderGrowth(scope) {
 
   const values = growth.slice(first);
   const counts = new Map(rows);
+  const marker = values.findIndex(([month]) => month === '2022-11');
+  $('milestone').disabled = marker < 0;
   const labels = values.map(([month, rate]) => ({
-    tick: monthName(month), full: monthName(month),
+    key: month, tick: monthName(month), full: monthName(month),
     extra: rate === null ? '' : `${number(counts.get(month))} vs. ${number(counts.get(sameMonthLastYear(month)))} a year earlier`,
   }));
   const label = combined ? `Combined growth · ${cohort.sources.length} servers` : scope.label;
@@ -208,22 +253,16 @@ function renderGrowth(scope) {
   legend($('growth-legend'), series);
   drawChart(chart, { labels, series, height: 235,
     aria: 'Year-over-year change in monthly preprint postings',
-    format: signedPercent, tickFormat: signedPercent,
-    milestone: { index: values.findIndex(([month]) => month === '2022-11'), label: 'ChatGPT release' } });
+    format: signedPercent, tickFormat: signedPercent, percentValues: true, periodName: 'month',
+    milestone: milestone ? { index: marker, label: 'ChatGPT release' } : undefined });
 
-  const before = slope(rows, '2020-12', '2022-11');
-  const after = slope(rows, '2022-12', '2024-11');
-  if (before !== null && after !== null) {
-    summary.append(el('strong', 'Fitted change in monthly counts', 'growth-summary-label'));
-    for (const [label, value] of [['Dec 2020–Nov 2022', before], ['Dec 2022–Nov 2024', after]]) {
-      const part = el('span');
-      part.append(`${label} `, el('strong', `${signed(value)} postings per month`));
-      summary.append(part);
-    }
-  }
   if (combined) {
-    const names = new Intl.ListFormat('en').format(cohort.sources.map(source => source.label));
-    coverage.textContent = `The combined line uses complete monthly data from ${names}. Choose a server above to see its trend.`;
+    const latest = rows.at(-1)[0];
+    const shares = cohort.sources.map(source => [source, new Map(source.monthly).get(latest) / rows.at(-1)[1]])
+      .sort((left, right) => right[1] - left[1]);
+    const [largest, share] = shares[0];
+    coverage.textContent = `The combined line uses complete monthly data from ${names(cohort.sources)}. ` +
+      `${largest.label} contributed ${percent(share)} of ${monthName(latest)} postings, so it drives this line. Choose a server above to see its own trend.`;
   }
 }
 
@@ -267,16 +306,16 @@ function renderPublication(scope) {
   ];
   legend($('status-legend'), rawSeries);
   drawChart($('status-chart'), { labels: years.map(year => yearLabel(year, scope)), series: rawSeries,
-    aria: 'Journal links by posting year', bar: true, format: number, tickFormat: compact });
+    aria: 'Journal links by posting year', bar: true, format: number, tickFormat: compact, periodName: 'posting_year' });
 
   const km = scope.survival;
   drawChart($('survival-chart'), {
     labels: km.map(([month, , risk]) => ({
-      tick: `${month}m`, full: `${month} months`, extra: `${number(risk)} still at risk after this point`,
+      key: month, tick: `${month}m`, full: `${month} months`, extra: `${number(risk)} still at risk after this point`,
     })),
     series: [{ label: 'Without a dated link', color: colors.all, area: true, values: km.map(row => row[1]) }],
     ticks: [0, .25, .5, .75, 1], aria: 'Estimated proportion without a dated journal link',
-    format: percent, height: 240, stepped: true,
+    format: percent, height: 240, stepped: true, percentValues: true, periodName: 'months_since_posting',
   });
   $('survival-note').textContent = scope.survival_median === null
     ? 'The estimated curve stays above 50% across the available follow-up.'
@@ -287,9 +326,15 @@ function renderPublication(scope) {
     labels: bands.map(tick => ({ tick, full: tick.replace('m', ' months') })),
     series: [{ label: 'Dated links', color: colors.medrxiv, values: scope.delays }],
     aria: 'Distribution of observed publication delays', format: number, tickFormat: compact,
-    height: 240, bar: true,
+    height: 240, bar: true, periodName: 'months_to_publication',
   });
   $('delay-note').textContent = `${number(scope.delay_count)} dated links with a journal date on or after first posting.`;
+
+  const decline = rateDecline(scope.years);
+  $('rate-note').hidden = !decline;
+  if (decline) {
+    $('rate-note').textContent = `Recorded linkage is lower for the latest cohort: ${percent(decline.latest[1])} of ${decline.latest[0]} postings had a journal link within a year, against a median of ${percent(decline.median)} for the ${decline.from}–${decline.through} cohorts. This may reflect slower publication or links the source has not recorded yet. It has not been validated against an independent sample.`;
+  }
 
   $('fixed-metrics').replaceChildren(...scope.rates.map((rate, index) =>
     metric(`Within ${index + 1} ${index === 0 ? 'year' : 'years'}`, ratio(rate),
@@ -335,11 +380,19 @@ function renderServerTable() {
     link.href = scope.source_url || 'https://api.biorxiv.org/';
     source.append(link);
     const start = scope.monthly ? monthName(coverageStart(scope).slice(0, 7)) : String(scope.years[0][0]);
+    const note = el('td', undefined, 'notes');
+    const issues = issuesFor(scope);
+    note.append(...(issues.length ? issues.map(issue => issueBadge(scope, issue)) : [el('span', 'Full history', 'badge')]));
     row.append(name, el('td', number(scope.total)), el('td', start),
-      el('td', date(scope.through)), source);
+      el('td', date(scope.through)), note, source);
     return row;
   });
   $('source-rows').replaceChildren(...rows);
+  $('coverage-notes').replaceChildren(...serverScopes.flatMap(scope => issuesFor(scope).map(issue => {
+    const item = el('li');
+    item.append(el('strong', `${scope.label}. `), issueText(scope, issue));
+    return item;
+  })));
 }
 
 function populateFields() {
@@ -351,7 +404,7 @@ function populateFields() {
     if (!fields.length) continue;
     const group = el('optgroup');
     group.label = scopes.get(source).label;
-    group.append(...fields.map(scope => option(scope.label, scope.id)));
+    group.append(...fields.map(scope => option(fieldLabel(scope.label), scope.id)));
     select.append(group);
   }
   select.disabled = select.options.length === 1;
@@ -366,13 +419,61 @@ function render() {
   if (scope.id === 'all') {
     const link = el('a', 'See data coverage');
     link.href = '#source-coverage';
-    $('coverage').replaceChildren(`${serverScopes.length} servers · `, link);
+    const stale = serverScopes.filter(source => issuesFor(source).some(issue => issue.kind === 'stale'));
+    $('coverage').replaceChildren(`${serverScopes.length} servers · `,
+      ...(stale.length ? [`${names(stale)} not updating · `] : []), link);
+    $('status-dot').classList.toggle('warn', stale.length > 0);
   } else {
+    $('status-dot').classList.toggle('warn', issuesFor(scope).some(issue => issue.kind === 'stale'));
     $('coverage').textContent = `Posting data through ${date(scope.through)} · UTC`;
   }
   renderVolume(scope);
   renderGrowth(scope);
   renderPublication(scope);
+  for (const button of document.querySelectorAll('[data-download]')) button.disabled = !$(button.dataset.download).chart;
+  syncUrl();
+}
+
+function syncUrl() {
+  const params = new URLSearchParams();
+  const [fieldServer, category] = $('field').value.split('/');
+  if (fieldServer || server !== 'all') params.set('server', fieldServer || server);
+  if (category) params.set('category', category);
+  if (mode !== 'annual') params.set('view', mode);
+  if (server === 'all' && serverSet === 'all') params.set('servers', 'all');
+  if (milestone) params.set('mark', 'chatgpt');
+  const query = params.toString();
+  history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+}
+
+function restoreState() {
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('server');
+  if (serverScopes.some(scope => scope.id === wanted)) server = wanted;
+  $('server').value = server;
+  populateFields();
+  const category = `${server}/${params.get('category')}`;
+  if (scopes.has(category)) $('field').value = category;
+  if (['monthly', 'cumulative'].includes(params.get('view'))) mode = params.get('view');
+  if (params.get('servers') === 'all') serverSet = 'all';
+  milestone = params.get('mark') === 'chatgpt';
+  $('milestone').checked = milestone;
+}
+
+function download(chartId) {
+  const spec = $(chartId).chart;
+  if (!spec) return;
+  const scope = scopes.get($('field').value || server);
+  const table = chartTable(spec);
+  const csv = toCsv(table.header, table.rows);
+  const link = el('a');
+  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  const subset = scope.id === 'all' && chartId !== 'growth-chart' && serverSet === 'comparable' ? 'comparable' : scope.id;
+  link.download = `preprint-tracker-${chartId.replace('-chart', '')}-${subset.replaceAll(/[^a-z0-9]+/g, '-')}-${snapshot.through}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 async function loadSnapshot(file) {
@@ -390,6 +491,7 @@ async function start() {
   const extra = extended.status === 'fulfilled' ? extended.value.scopes : [];
   scopes = new Map([...snapshot.scopes, ...extra].map(scope => [scope.id, scope]));
   serverScopes = [scopes.get('biorxiv'), scopes.get('medrxiv'), ...extra];
+  comparable = serverScopes.filter(scope => !issuesFor(scope).length);
   $('server').append(...serverScopes.map(scope => option(scope.label, scope.id)));
   renderServerTable();
 
@@ -399,7 +501,7 @@ async function start() {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC',
   }).format(new Date(snapshot.updated_at)) + ' UTC';
 
-  populateFields();
+  restoreState();
   $('server').addEventListener('change', event => {
     server = event.target.value;
     populateFields();
@@ -410,7 +512,21 @@ async function start() {
     const button = event.target.closest('[data-mode]');
     if (!button || button.disabled) return;
     mode = button.dataset.mode;
-    renderVolume(scopes.get($('field').value || server));
+    render();
+  });
+  $('server-set').addEventListener('click', event => {
+    const button = event.target.closest('[data-set]');
+    if (!button) return;
+    serverSet = button.dataset.set;
+    render();
+  });
+  $('milestone').addEventListener('change', event => {
+    milestone = event.target.checked;
+    render();
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-download]');
+    if (button) download(button.dataset.download);
   });
   $('dashboard').hidden = false;
   render();
