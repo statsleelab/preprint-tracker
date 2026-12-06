@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare posting trends across preprint servers and follow bioRxiv and medRxiv preprints to journal publication.">
   <meta name="theme-color" content="#f4f7f6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Preprint Tracker">
+  <meta property="og:description" content="Posting trends across preprint servers, and how long bioRxiv and medRxiv preprints take to reach a journal.">
+  <meta property="og:url" content="https://statsleelab.github.io/preprint-tracker/">
+  <meta property="og:image" content="https://statsleelab.github.io/preprint-tracker/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://statsleelab.github.io/preprint-tracker/">
   <title>Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
@@ -24,11 +33,11 @@
   <main class="frame" id="main">
     <div class="intro">
       <div>
-        <h1>The preprint pipeline</h1>
+        <h1>Preprint trends, from posting to publication</h1>
         <p>Compare preprint activity across servers and see how long it takes for journal links to appear.</p>
       </div>
       <div class="freshness">
-        <span><span class="status-dot" aria-hidden="true"></span>Last updated <time id="updated">—</time></span>
+        <span><span class="status-dot" id="status-dot" aria-hidden="true"></span>Last updated <time id="updated">—</time></span>
         <span id="coverage"></span>
       </div>
     </div>
@@ -44,12 +53,20 @@
           <label class="control-label" for="field">Subject category</label>
           <select id="field"><option value="">All categories</option></select>
         </div>
+        <div class="field-control plain" id="server-set" role="group" aria-labelledby="server-set-label">
+          <span class="control-label" id="server-set-label">Combined view</span>
+          <div class="segments">
+            <button type="button" data-set="comparable" aria-pressed="true">Comparable servers</button>
+            <button type="button" data-set="all" aria-pressed="false">All tracked</button>
+          </div>
+        </div>
       </div>
       <section id="volume" aria-labelledby="volume-heading">
         <div class="section-heading">
           <h2 id="volume-heading">Posting volume</h2>
           <p id="volume-scope">One count per tracked posting on each server.</p>
         </div>
+        <p id="volume-caveat" class="notice caveat" hidden></p>
         <div class="volume-overview">
           <article class="panel">
             <div class="panel-heading">
@@ -63,6 +80,7 @@
                 <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
               </div>
             </div>
+            <div class="panel-tools"><button type="button" class="download" data-download="volume-chart" aria-label="Download CSV: posting volume">Download CSV</button></div>
             <div class="legend" id="volume-legend"></div>
             <div class="chart" id="volume-chart"></div>
           </article>
@@ -71,13 +89,16 @@
         <article class="panel growth-panel">
           <div class="panel-heading">
             <div>
-              <h3>Preprint growth during the AI era</h3>
+              <h3>Year-over-year growth</h3>
               <p>Percentage change from the same month a year earlier.</p>
+            </div>
+            <div class="panel-tools">
+              <label class="check"><input type="checkbox" id="milestone"> Mark ChatGPT release (Nov 2022)</label>
+              <button type="button" class="download" data-download="growth-chart" aria-label="Download CSV: year-over-year growth">Download CSV</button>
             </div>
           </div>
           <div class="legend" id="growth-legend"></div>
           <div class="chart" id="growth-chart"></div>
-          <div class="growth-summary" id="growth-summary"></div>
           <p id="growth-note" class="chart-note"></p>
         </article>
         <article class="panel" id="source-coverage">
@@ -91,11 +112,13 @@
                 <th scope="col">Tracked postings</th>
                 <th scope="col">Coverage starts</th>
                 <th scope="col">Coverage through</th>
+                <th scope="col">Coverage note</th>
                 <th scope="col">Source</th>
               </tr></thead>
               <tbody id="source-rows"></tbody>
             </table>
           </div>
+          <ul class="chart-note coverage-notes" id="coverage-notes"></ul>
         </article>
       </section>
       <section id="publication" aria-labelledby="publication-heading">
@@ -112,6 +135,7 @@
                 <h3>Journal links by posting year</h3>
                 <p id="status-description"></p>
               </div>
+              <div class="panel-tools"><button type="button" class="download" data-download="status-chart" aria-label="Download CSV: journal links by posting year">Download CSV</button></div>
             </div>
             <div class="legend" id="status-legend"></div>
             <div class="chart" id="status-chart"></div>
@@ -121,7 +145,7 @@
               <div class="panel-heading"><div>
                 <h3>Time without a journal link</h3>
                 <p>Estimated share of preprints without a dated journal link, up to five years after posting.</p>
-              </div></div>
+              </div><div class="panel-tools"><button type="button" class="download" data-download="survival-chart" aria-label="Download CSV: time without a journal link">Download CSV</button></div></div>
               <div class="chart" id="survival-chart"></div>
               <p class="chart-note" id="survival-note"></p>
             </article>
@@ -129,7 +153,7 @@
               <div class="panel-heading"><div>
                 <h3>Observed publication delays</h3>
                 <p>Time from first posting to journal publication for preprints with usable dates.</p>
-              </div></div>
+              </div><div class="panel-tools"><button type="button" class="download" data-download="delay-chart" aria-label="Download CSV: observed publication delays">Download CSV</button></div></div>
               <div class="chart" id="delay-chart"></div>
               <p class="chart-note" id="delay-note"></p>
             </article>
@@ -153,6 +177,7 @@
                 <tbody id="cohorts"></tbody>
               </table>
             </div>
+            <p class="notice caveat" id="rate-note" hidden></p>
             <p class="chart-note">The table compares full posting years. A dash marks missing counts or a follow-up window that is still open.</p>
           </article>
         </div>
@@ -160,8 +185,17 @@
     </div>
   </main>
   <footer class="frame footer">
-    <div><a href="methodology.html">Methodology and sources</a></div>
-    <div><a href="servers.json">Server volume JSON</a><a href="data.json">Publication JSON</a></div>
+    <div>
+      <span>Maintained by <a href="https://github.com/statsleelab">The Lee Lab</a></span>
+      <a href="https://github.com/statsleelab/preprint-tracker">Source code</a>
+      <a href="https://github.com/statsleelab/preprint-tracker/issues">Report a problem</a>
+    </div>
+    <div>
+      <a href="methodology.html">Methodology and sources</a>
+      <a href="methodology.html#cite">Cite and reuse</a>
+      <a href="servers.json">Server volume JSON</a>
+      <a href="data.json">Publication JSON</a>
+    </div>
   </footer>
 </body>
 </html>

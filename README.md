@@ -1,6 +1,6 @@
 # Preprint Tracker
 
-Preprint Tracker compares posting volume across 11 preprint servers. Journal publication rates, delays, and right-censored survival use the bioRxiv and medRxiv publication feeds. The AI-era view marks November 2022 and compares equal windows around it.
+Preprint Tracker compares posting volume across 11 preprint servers. Combined totals and growth figures use only the servers with complete, current coverage; the others keep their own views and a coverage note. Journal publication rates, delays, and right-censored survival use the bioRxiv and medRxiv publication feeds.
 
 ## Run locally
 
@@ -51,3 +51,7 @@ The workflow in `.github/workflows/dashboard.yml` refreshes the data every day a
 In **Settings → Pages → Build and deployment**, the branch source is **main /docs**. GitHub Pages builds the site on a regular push. The workflow requests a branch build through the GitHub Pages API after a scheduled or manual refresh because a push made with the workflow token does not start a Pages build by itself. The workflow also supports selecting **GitHub Actions** as the publishing source, using the same directory as its deployment artifact.
 
 To publish on demand, use **Actions → Refresh and publish dashboard → Run workflow** from `main`. Clear the refresh option to publish the committed snapshot.
+
+## Cite and reuse
+
+The aggregate counts in `docs/servers.json` and `docs/data.json` are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The underlying records remain subject to each source's terms. The notice is in `LICENSE-DATA.md`, and citation metadata is in `CITATION.cff`.
