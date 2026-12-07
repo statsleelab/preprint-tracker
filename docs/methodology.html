@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How Preprint Tracker counts postings, journal links, and time to publication.">
   <title>Methodology · Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="top">
@@ -65,7 +65,33 @@
       <p>An optional marker shows ChatGPT’s public release on November 30, 2022. It gives a date for reference. The chart does not adjust for other influences on posting activity and does not estimate the effect of any event.</p>
 
       <h2 id="linkage-trend">Lower linkage in recent cohorts</h2>
-      <p>The fixed-window rates fall for recent posting years. When the latest eligible cohort’s one-year rate is at least five percentage points below the median of the earlier cohorts with 1,000 or more preprints, the dashboard reports both figures. It does not explain the difference. The earlier cohorts include the 2020 and 2021 pandemic postings, which were linked to journals at a high rate on medRxiv. Slower publication, links that the source has not yet matched, and changes in what is posted would all produce the same pattern. We have not checked the recent cohorts against an independent sample.</p>
+      <p>The fixed-window rates fall for recent posting years. When the latest eligible cohort’s one-year rate is at least five percentage points below the median of the earlier cohorts with 1,000 or more preprints, the dashboard reports both figures. The earlier cohorts include the 2020 and 2021 pandemic postings, which were linked to journals at a high rate on medRxiv.</p>
+      <p>We checked this drop in two ways on December 6, 2026.</p>
+      <p><strong>Against Europe PMC.</strong> Europe PMC matches preprints to journal articles itself. Its share of bioRxiv and medRxiv preprints with a published version follows ours by posting year: 65.7% against our 68.1% for 2020, 54.9% against 53.1% for 2022, and 45.3% against 45.2% for 2024. Its cohort sizes are within 0.1% of ours. The drop does not come from our pipeline.</p>
+      <p><strong>Against a sample of unlinked preprints.</strong> We took the first versions posted on bioRxiv in one week of March 2019, 2021, and 2023 that had no journal link, and searched Crossref for a journal article with the same title and first author.</p>
+      <div class="table-wrap" tabindex="0" aria-label="Scrollable link audit table" style="margin-bottom: .8rem">
+        <table>
+          <thead><tr>
+            <th scope="col">Posting week</th>
+            <th scope="col">Without a link</th>
+            <th scope="col">Checked</th>
+            <th scope="col">Journal article found</th>
+            <th scope="col">Recorded link share</th>
+            <th scope="col">Adjusted share</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">March 4–8, 2019</th><td>130 of 450</td><td>130</td><td>14 (10.8%)</td><td>71.1%</td><td>74.2%</td></tr>
+            <tr><th scope="row">March 8–12, 2021</th><td>262 of 716</td><td>150</td><td>25 (16.7%)</td><td>63.4%</td><td>69.5%</td></tr>
+            <tr><th scope="row">March 6–10, 2023</th><td>325 of 622</td><td>150</td><td>55 (36.7%)</td><td>47.7%</td><td>66.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The share of unlinked preprints with a matching journal article rises from 10.8% for 2019 (95% interval 6.5% to 17.3%) to 36.7% for 2023 (29.4% to 44.6%). After adding those articles, the link share falls from 74.2% to 66.9% across the three weeks, against a recorded fall from 71.1% to 47.7%. Most of the recorded drop therefore reflects journal articles that the source has not linked, and the rest is consistent with the shorter follow-up of recent cohorts.</p>
+      <p>This is one week per year and a few hundred preprints. A match needs a normalized title similarity of at least 0.90, the first author’s family name among the article’s authors, and an issue date no earlier than the posting month. Articles published under a changed title are missed, so the adjusted shares are lower bounds. The dashboard’s charts and rates still show recorded links and are not adjusted. <a href="link-audit.json">Audit counts and matched records (JSON)</a></p>
+
+      <h2 id="other-links">Published versions on other servers</h2>
+      <p>bioRxiv and medRxiv are the only servers with a publication feed. For Research Square, Preprints.org, and PsyArXiv, the dashboard shows the number of preprints in each posting year that <a href="https://europepmc.org/Preprints">Europe PMC</a> has matched to a published version. These are shares to date. They carry no publication dates, so delays and fixed-window rates are not available.</p>
+      <p>A posting year is shown when Europe PMC’s preprint count is within 10% of our count for that server and year. Larger gaps mean the two sources count different things, such as separate records for later versions. ChemRxiv, SocArXiv, EarthArXiv, TechRxiv, SSRN, and arXiv are absent from Europe PMC or covered only in part, so they have no link chart.</p>
 
       <h2>Sources</h2>
       <ul>
@@ -74,6 +100,7 @@
         <li>arXiv new submissions by month. <a href="https://arxiv.org/stats/monthly_submissions">arXiv statistics</a></li>
         <li>EarthArXiv posting metadata. <a href="https://eartharxiv.github.io/index.html">EarthArXiv OAI-PMH</a></li>
         <li>Registered posting metadata for ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, SSRN, and TechRxiv. <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a></li>
+        <li>Published-version counts for Research Square, Preprints.org, and PsyArXiv. <a href="https://europepmc.org/RestfulWebService">Europe PMC REST API</a></li>
         <li>Public release date for the contextual milestone. <a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a></li>
       </ul>
 

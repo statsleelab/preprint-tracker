@@ -130,6 +130,13 @@ export function rateDecline(years, minimum = 1000) {
   return median - latest[1] >= 0.05 ? { latest, median, from: earlier[0][0], through: earlier.at(-1)[0] } : null;
 }
 
+// Posting years where an outside source's cohort size agrees with ours, so its link share is comparable.
+export function agreeingYears(linkYears, ourYears, tolerance = 0.1) {
+  const ours = new Map(ourYears.map(row => [row[0], row[1]]));
+  return linkYears.filter(([year, total]) => total > 0 && ours.get(year) > 0 &&
+    Math.abs(total / ours.get(year) - 1) <= tolerance);
+}
+
 // Chart data as a table with machine-readable periods. Rates are written as percentages.
 export function chartTable(spec) {
   const scale = value => value === null || value === undefined ? null

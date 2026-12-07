@@ -13,6 +13,7 @@ Preprint Tracker is a dashboard of preprint posting trends across 11 servers, an
 - **Posting volume** by year and month, and cumulatively, for bioRxiv, medRxiv, arXiv, SSRN, Research Square, ChemRxiv, PsyArXiv, SocArXiv, EarthArXiv, TechRxiv, and Preprints.org.
 - **Year-over-year growth** for each server and for the comparable servers combined.
 - **Preprint to journal** for bioRxiv and medRxiv, overall and by subject category: the share of preprints with a journal link, the delay to publication, a Kaplan–Meier estimate that accounts for right censoring, and rates within one, two, and three years for cohorts with full follow-up.
+- **Published versions** for Research Square, Preprints.org, and PsyArXiv: the share of each posting year that Europe PMC has matched to a journal article.
 
 Every view has its own URL, for example [bioRxiv neuroscience](https://statsleelab.github.io/preprint-tracker/?server=biorxiv&category=neuroscience). Each chart has a CSV download.
 
@@ -26,6 +27,8 @@ Sources differ in how far back their records go, so the dashboard does not add e
 
 The [methodology page](https://statsleelab.github.io/preprint-tracker/methodology.html) has the definitions, the cross-posting audit, and the limits of each estimate.
 
+Recorded journal links are lower for recent bioRxiv and medRxiv cohorts. A one-time audit found a matching journal article for 36.7% of unlinked preprints from a week in March 2023, against 10.8% for the same week in 2019, so most of that drop reflects links missing from the source. The [audit](https://statsleelab.github.io/preprint-tracker/methodology.html#linkage-trend) has the details.
+
 ## Data sources
 
 | Servers | Source |
@@ -34,8 +37,9 @@ The [methodology page](https://statsleelab.github.io/preprint-tracker/methodolog
 | arXiv | [Monthly submission statistics](https://arxiv.org/stats/monthly_submissions) |
 | EarthArXiv | OAI-PMH metadata feed |
 | SSRN, Research Square, ChemRxiv, PsyArXiv, SocArXiv, TechRxiv, Preprints.org | [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) |
+| Published versions for Research Square, Preprints.org, PsyArXiv | [Europe PMC REST API](https://europepmc.org/RestfulWebService) |
 
-The published aggregates are [`docs/servers.json`](docs/servers.json) (posting volume for the nine additional servers) and [`docs/data.json`](docs/data.json) (bioRxiv and medRxiv volume, categories, and journal links).
+The published aggregates are [`docs/servers.json`](docs/servers.json) (posting volume for the nine additional servers), [`docs/data.json`](docs/data.json) (bioRxiv and medRxiv volume, categories, and journal links), and [`docs/links.json`](docs/links.json) (Europe PMC published-version counts).
 
 ## Run locally
 
@@ -53,6 +57,7 @@ Open [the local dashboard](http://localhost:8000/). The committed snapshot loads
 python3 -m tracker.refresh
 python3 -m tracker.validate docs/data.json
 python3 -m tracker.extended
+python3 -m tracker.europepmc
 python3 -m unittest discover -s tests
 npm test
 ```
@@ -81,6 +86,7 @@ An older rebuild needs its own cache, state, and output paths. The live source c
 | `tracker/analysis.py` | Computes cohort statistics from those inputs |
 | `tracker/refresh.py` | Orchestrates updates and exports `docs/data.json` |
 | `tracker/extended.py`, `tracker/crossref_sources.py`, `tracker/native_sources.py` | Collect the additional servers and export `docs/servers.json` |
+| `tracker/europepmc.py` | Counts preprints with a published version in Europe PMC and exports `docs/links.json` |
 | `docs/` | The static site: `app.js` renders the page, `charts.js` draws the charts, `metrics.js` holds the calculations and coverage rules |
 | `data/` | Cached source responses used to rebuild the aggregates |
 | `tests/` | Python and JavaScript tests |
@@ -101,7 +107,7 @@ Suggested citation, with the date of the snapshot you used:
 
 Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
-- **Data.** The aggregate counts in `docs/servers.json` and `docs/data.json` are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [`LICENSE-DATA.md`](LICENSE-DATA.md). The underlying records remain subject to each source's terms.
+- **Data.** The aggregate counts in `docs/servers.json`, `docs/data.json`, and `docs/links.json` are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [`LICENSE-DATA.md`](LICENSE-DATA.md). The underlying records remain subject to each source's terms.
 - **Code.** The source code is available under the [MIT License](LICENSE).
 
 ## Feedback
