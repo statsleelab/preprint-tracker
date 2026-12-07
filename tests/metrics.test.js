@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calendarYears, chartTable, completeMonths, coverageIssues, fieldLabel, fixedMonthlyCohort, rateDecline, sharedGrowth,
+import { agreeingYears, calendarYears, chartTable, completeMonths, coverageIssues, fieldLabel, fixedMonthlyCohort, rateDecline, sharedGrowth,
   toCsv, yearOverYear } from '../docs/metrics.js';
 import { pointBand } from '../docs/charts.js';
 
@@ -89,6 +89,12 @@ test('chart tables use machine-readable periods, percentages, and a coverage fla
     periodName: 'year', labels: [{ key: 2025, full: '2025' }, { key: 2026, full: '2026 · partial coverage', partial: true }],
     series: [{ label: 'bioRxiv', values: [10, 4] }, { label: 'medRxiv', values: [3, 1] }],
   }), { header: ['year', 'bioRxiv', 'medRxiv', 'partial_coverage'], rows: [[2025, 10, 3, 'no'], [2026, 4, 1, 'yes']] });
+});
+
+test('outside link counts are kept only where the cohort sizes agree', () => {
+  const links = [[2019, 700, 300], [2020, 1000, 400], [2021, 1090, 400], [2022, 1500, 500], [2023, 0, 0], [2024, 50, 10]];
+  const ours = [[2019, 1000], [2020, 1000], [2021, 1000], [2022, 1000], [2023, 1000]];
+  assert.deepEqual(agreeingYears(links, ours), [[2020, 1000, 400], [2021, 1090, 400]]);
 });
 
 test('CSV export quotes cells that contain separators', () => {

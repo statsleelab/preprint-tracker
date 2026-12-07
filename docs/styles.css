@@ -113,6 +113,7 @@ th, td { padding: .56rem .75rem; border-bottom: 1px solid #e3ebe8; }
 th:first-child { text-align: left; }
 tbody tr:nth-child(even) { background: #f7faf9; }
 .notice { background: #eaf1ef; border-radius: .55rem; padding: .8rem 1rem; color: var(--muted); }
+#publication-unavailable { margin-bottom: .9rem; }
 .footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 1rem 0 2rem; color: var(--muted); font-size: .875rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
 .footer div { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .prose { max-width: 53rem; }

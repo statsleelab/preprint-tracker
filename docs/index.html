@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://statsleelab.github.io/preprint-tracker/">
   <title>Preprint Tracker</title>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script type="module" src="app.js?v=6"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="module" src="app.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
@@ -127,6 +127,18 @@
           <p id="publication-scope">Source-reported journal links and publication delays by posting cohort.</p>
         </div>
         <p id="publication-unavailable" class="notice" hidden></p>
+        <article class="panel" id="link-share" hidden>
+          <div class="panel-heading">
+            <div>
+              <h3>Published versions by posting year</h3>
+              <p>Preprints that Europe PMC has matched to a journal article.</p>
+            </div>
+            <div class="panel-tools"><button type="button" class="download" data-download="link-chart" aria-label="Download CSV: published versions by posting year">Download CSV</button></div>
+          </div>
+          <div class="legend" id="link-legend"></div>
+          <div class="chart" id="link-chart"></div>
+          <p class="chart-note" id="link-note"></p>
+        </article>
         <div id="publication-content">
           <div class="metrics" id="publication-metrics"></div>
           <article class="panel">
@@ -195,6 +207,7 @@
       <a href="methodology.html#cite">Cite and reuse</a>
       <a href="servers.json">Server volume JSON</a>
       <a href="data.json">Publication JSON</a>
+      <a href="links.json">Europe PMC links JSON</a>
     </div>
   </footer>
 </body>

@@ -1,7 +1,7 @@
 import { drawChart, emptyChart } from './charts.js';
-import { calendarYears, chartTable, compact, completeMonths, completeYears, coverageIssues, fieldLabel, fixedMonthlyCohort,
+import { agreeingYears, calendarYears, chartTable, compact, completeMonths, completeYears, coverageIssues, fieldLabel, fixedMonthlyCohort,
   lastMonthComplete, monthName, number, percent, rateDecline, sameMonthLastYear, sharedGrowth, signedPercent,
-  toCsv, yearOverYear } from './metrics.js?v=5';
+  toCsv, yearOverYear } from './metrics.js?v=6';
 
 const $ = id => document.getElementById(id);
 const colors = {
@@ -17,6 +17,7 @@ let snapshot;
 let scopes;
 let serverScopes;
 let comparable;
+let linkScopes = new Map();
 let server = 'all';
 let mode = 'annual';
 let serverSet = 'comparable';
@@ -277,12 +278,16 @@ function renderPublication(scope) {
     : `Source-reported journal links and publication delays for ${scope.label}.`;
   $('publication-unavailable').hidden = scope.publication_available;
   $('publication-content').hidden = !scope.publication_available;
+  const outside = scope.publication_available ? false : renderLinkShare(scope);
   if (!scope.publication_available) {
     const category = scope.id.includes('/');
     if (!category) $('publication-scope').textContent = 'Journal publication tracking covers bioRxiv and medRxiv.';
     $('publication-unavailable').textContent = category
       ? 'The category reports disagree on cohort membership. Publication estimates are unavailable for this category.'
-      : `Posting counts are available for ${scope.label}. Choose bioRxiv or medRxiv for journal linkage, delays, and publication rates.`;
+      : outside
+        ? `Europe PMC records which ${scope.label} preprints have a published version. Delays and fixed-window rates are available for bioRxiv and medRxiv only.`
+        : `Posting counts are available for ${scope.label}. Choose bioRxiv or medRxiv for journal linkage, delays, and publication rates.`;
+    if (outside) $('publication-scope').textContent = `Published versions of ${scope.label} preprints, as matched by Europe PMC.`;
     return;
   }
   const field = !scope.monthly;
@@ -338,7 +343,10 @@ function renderPublication(scope) {
   const decline = rateDecline(scope.years);
   $('rate-note').hidden = !decline;
   if (decline) {
-    $('rate-note').textContent = `Recorded linkage is lower for the latest cohort: ${percent(decline.latest[1])} of ${decline.latest[0]} postings had a journal link within a year, against a median of ${percent(decline.median)} for the ${decline.from}–${decline.through} cohorts. This may reflect slower publication or links the source has not recorded yet. It has not been validated against an independent sample.`;
+    $('rate-note').textContent = `Recorded linkage is lower for the latest cohort: ${percent(decline.latest[1])} of ${decline.latest[0]} postings had a journal link within a year, against a median of ${percent(decline.median)} for the ${decline.from}–${decline.through} cohorts. A one-time audit found journal articles for many recent preprints without a recorded link, so most of this gap probably reflects missing links. `;
+    const link = el('a', 'See the audit');
+    link.href = 'methodology.html#linkage-trend';
+    $('rate-note').append(link, '.');
   }
 
   $('fixed-metrics').replaceChildren(...scope.rates.map((rate, index) =>
@@ -363,6 +371,41 @@ function renderPublication(scope) {
     }
     return row;
   }));
+}
+
+// Link shares from Europe PMC for servers without a publication feed. Returns whether the panel is shown.
+function renderLinkShare(scope) {
+  const panel = $('link-share');
+  const links = linkScopes.get(scope.id);
+  const rows = links ? agreeingYears(links.years, scope.years) : [];
+  panel.hidden = !rows.length;
+  if (!rows.length) {
+    delete $('link-chart').chart;
+    return false;
+  }
+  const kept = new Map(rows.map(row => [row[0], row]));
+  const years = calendarYears(rows);
+  const series = [
+    { label: 'With a published version', color: colors.all, values: years.map(year => kept.get(year)?.[2] ?? null) },
+    { label: 'Without one', color: colors.unlinked, values: years.map(year => {
+      const row = kept.get(year);
+      return row ? row[1] - row[2] : null;
+    }) },
+  ];
+  legend($('link-legend'), series);
+  drawChart($('link-chart'), { labels: years.map(year => {
+    const label = yearLabel(year, links);
+    const row = kept.get(year);
+    return row ? { ...label, extra: `${percent(row[2] / row[1])} with a published version` } : label;
+  }), series, aria: 'Preprints with a published version by posting year', bar: true, format: number,
+  tickFormat: compact, periodName: 'posting_year' });
+  const complete = rows.filter(([year]) => !yearLabel(year, links).partial);
+  const omitted = links.years.filter(([, total]) => total > 0).length - rows.length;
+  const range = complete.length ? `Across ${complete[0][0]}–${complete.at(-1)[0]}, ${percent(
+    complete.reduce((sum, row) => sum + row[2], 0) / complete.reduce((sum, row) => sum + row[1], 0))} of preprints have a published version. ` : '';
+  $('link-note').textContent = `${range}Counts are Europe PMC's, through ${date(links.through)}. Shares are to date, so recent years have had less time to be published.` +
+    (omitted ? ` ${omitted} ${omitted === 1 ? 'year is' : 'years are'} left out because Europe PMC's preprint count differs from ours by more than 10%.` : '');
+  return true;
 }
 
 function option(label, value) {
@@ -490,7 +533,9 @@ async function loadSnapshot(file) {
 }
 
 async function start() {
-  const [primary, extended] = await Promise.allSettled([loadSnapshot('data.json'), loadSnapshot('servers.json')]);
+  const [primary, extended, links] = await Promise.allSettled(
+    [loadSnapshot('data.json'), loadSnapshot('servers.json'), loadSnapshot('links.json')]);
+  if (links.status === 'fulfilled') linkScopes = new Map(links.value.scopes.map(scope => [scope.id, scope]));
   if (primary.status === 'rejected') throw primary.reason;
   snapshot = primary.value;
   const extra = extended.status === 'fulfilled' ? extended.value.scopes : [];
