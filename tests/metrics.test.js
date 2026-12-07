@@ -56,6 +56,8 @@ test('coverage issues flag late histories, registration counts, and stalled feed
   assert.deepEqual(kinds({ id: 'chemrxiv', start: '2017-08-01', through: '2026-12-05', queried_through: '2026-12-05' }), []);
   assert.deepEqual(kinds({ id: 'ssrn', start: '1994-01-01', through: '2026-12-05', queried_through: '2026-12-05' }), ['registration']);
   assert.deepEqual(kinds({ id: 'techrxiv', start: '2019-10-01', through: '2026-03-06', queried_through: '2026-12-05' }), ['stale']);
+  assert.deepEqual(coverageIssues({ id: 'psyarxiv', start: '2016-08-01', through: '2026-12-05', queried_through: '2026-12-05' }),
+    [{ kind: 'early', before: 2019, advisory: true }]);
   const frozen = { id: 'eartharxiv', start: '2017-10-01', through: '2026-09-01', queried_through: '2026-09-01' };
   assert.deepEqual(coverageIssues(frozen, '2026-10-16').map(issue => issue.kind), []);
   assert.deepEqual(coverageIssues(frozen, '2026-10-17').map(issue => issue.kind), ['stale']);

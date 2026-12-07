@@ -92,13 +92,18 @@ export const launchYears = {
   'research-square': 2018, chemrxiv: 2017, psyarxiv: 2016, socarxiv: 2016, 'preprints-org': 2016,
 };
 
-// Reasons a server's counts are not comparable over time. An empty list means full, current coverage.
+// Servers whose first years are thin in Crossref. Later years are unaffected.
+export const incompleteBefore = { psyarxiv: 2019, socarxiv: 2019 };
+
+// Reasons to read a server's counts with care. Advisory issues do not remove it from combined totals.
 export function coverageIssues(scope, asOf = '') {
   const issues = [];
   const start = scope.start || (scope.monthly?.[0] ? `${scope.monthly[0][0]}-01` : null);
   const launched = launchYears[scope.id];
   if (launched && start && Number(start.slice(0, 4)) > launched) issues.push({ kind: 'backfill', launched, start });
   if (scope.id === 'ssrn') issues.push({ kind: 'registration' });
+  const before = incompleteBefore[scope.id];
+  if (before && start && Number(start.slice(0, 4)) < before) issues.push({ kind: 'early', before, advisory: true });
   // Compare with the snapshot date as well, so a feed that fails without advancing its query date is caught.
   const reference = [scope.queried_through, asOf].filter(Boolean).sort().at(-1);
   if (reference && (Date.parse(reference) - Date.parse(scope.through)) / DAY > 45) issues.push({ kind: 'stale' });
