@@ -19,7 +19,8 @@ PREFIXES = {
     "chemrxiv": ("10.26434", "chemrxiv"),
     "psyarxiv": ("10.31234", "osf.io/"),
     "socarxiv": ("10.31235", "osf.io/"),
-    "research-square": ("10.21203", "rs.3."),
+    # Research Square DOIs used the rs.2 stem until early 2020 and rs.3 afterwards.
+    "research-square": ("10.21203", ("rs.2.", "rs.3.")),
 }
 FIRST_YEAR = {
     "preprints-org": 2016, "techrxiv": 2019, "chemrxiv": 2017,
@@ -63,6 +64,7 @@ def canonical_doi(value):
 
 def harvest(source, through, stored=None, *, from_posted=None, from_index=None):
     prefix, stem = PREFIXES[source]
+    stems = tuple(f"{prefix}/{part}" for part in ([stem] if isinstance(stem, str) else stem))
     filters = [f"prefix:{prefix}", "type:posted-content", f"until-posted-date:{through}"]
     if from_posted:
         filters.append(f"from-posted-date:{from_posted}")
@@ -82,7 +84,7 @@ def harvest(source, through, stored=None, *, from_posted=None, from_index=None):
         for item in items:
             doi = item["DOI"].lower()
             seen.add(doi)
-            if not doi.startswith(f"{prefix}/{stem}"):
+            if not doi.startswith(stems):
                 continue
             posted = posting_date(item)
             if posted is None or posted > through.isoformat():

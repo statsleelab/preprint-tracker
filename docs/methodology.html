@@ -28,7 +28,7 @@
       <ul>
         <li><strong>bioRxiv and medRxiv.</strong> We use historical monthly and category reports and count first versions from the public API for the current month. Categories follow each server’s classification.</li>
         <li><strong>arXiv and EarthArXiv.</strong> arXiv contributes new submissions from its monthly report. EarthArXiv contributes dated postings from its metadata feed.</li>
-        <li><strong>Crossref sources.</strong> ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, and TechRxiv contribute first versions and older DOI records without version numbers. We count each manuscript DOI once and add earlier records as they are collected.</li>
+        <li><strong>Crossref sources.</strong> ChemRxiv, Preprints.org, PsyArXiv, Research Square, SocArXiv, and TechRxiv contribute first versions and older DOI records without version numbers. We count each manuscript DOI once and add earlier records as they are collected. Research Square counts include both of its DOI formats, <code>rs.2</code> through early 2020 and <code>rs.3</code> afterwards.</li>
         <li><strong>SSRN.</strong> Some Crossref records provide only a posting year, so SSRN is shown annually.</li>
       </ul>
       <p>The server table lists the coverage dates. Counts can change as older records are registered or added.</p>
@@ -41,6 +41,7 @@
         <li><strong>DOI registration counts.</strong> SSRN counts are Crossref DOI registrations grouped by posting year. They stay between about 12,000 and 20,000 a year from 2008 through 2020, then rise to more than 260,000 by 2025. We read that as wider DOI registration in addition to more postings, and we have not verified how much each contributes.</li>
         <li><strong>Stalled feed.</strong> The newest record is more than 45 days older than the date we last queried the source.</li>
       </ul>
+      <p>PsyArXiv and SocArXiv stay in the combined totals with a note. Crossref holds few of their records from before 2019, including months with none, so their first years are undercounted. Counts from 2019 on are unaffected.</p>
       <p>The “All tracked” option shows every server together with a caution. Growth figures keep using the comparable servers in both options.</p>
 
       <h2 id="cross-posting">Cross-posting across servers</h2>
@@ -81,7 +82,7 @@
       <p>Suggested citation, with the date of the snapshot you used:</p>
       <p class="citation">The Lee Lab. Preprint Tracker. https://statsleelab.github.io/preprint-tracker/ (snapshot of <em>date</em>).</p>
       <p>Downloaded CSV files carry the snapshot date in their names. Rates are written as percentages and periods as years or <code>YYYY-MM</code> months.</p>
-      <p>The data pipeline and site are in the <a href="https://github.com/statsleelab/preprint-tracker">GitHub repository</a>. Report a wrong count or a missing server in the <a href="https://github.com/statsleelab/preprint-tracker/issues">issue tracker</a>.</p>
+      <p>The data pipeline and site are in the <a href="https://github.com/statsleelab/preprint-tracker">GitHub repository</a>. The code is available under the MIT License. Report a wrong count or a missing server in the <a href="https://github.com/statsleelab/preprint-tracker/issues">issue tracker</a>.</p>
     </article>
   </main>
   <footer class="frame footer">

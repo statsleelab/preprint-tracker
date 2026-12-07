@@ -6,4 +6,4 @@ Full terms: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribution: The Lee Lab, Preprint Tracker, https://statsleelab.github.io/preprint-tracker/, with the date of the snapshot used.
 
-This license covers the aggregates compiled by this project. The underlying records from arXiv, bioRxiv, medRxiv, Crossref, and EarthArXiv remain subject to each source's terms. It does not cover the source code in this repository.
+This license covers the aggregates compiled by this project. The underlying records from arXiv, bioRxiv, medRxiv, Crossref, and EarthArXiv remain subject to each source's terms. The source code in this repository is licensed separately under the MIT License in `LICENSE`.

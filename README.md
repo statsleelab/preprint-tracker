@@ -1,6 +1,41 @@
 # Preprint Tracker
 
-Preprint Tracker compares posting volume across 11 preprint servers. Combined totals and growth figures use only the servers with complete, current coverage; the others keep their own views and a coverage note. Journal publication rates, delays, and right-censored survival use the bioRxiv and medRxiv publication feeds.
+[![Refresh and publish dashboard](https://github.com/statsleelab/preprint-tracker/actions/workflows/dashboard.yml/badge.svg)](https://github.com/statsleelab/preprint-tracker/actions/workflows/dashboard.yml)
+
+**[statsleelab.github.io/preprint-tracker](https://statsleelab.github.io/preprint-tracker/)**
+
+Preprint Tracker is a dashboard of preprint posting trends across 11 servers, and of how long bioRxiv and medRxiv preprints take to reach a journal. The data refreshes every day from public sources.
+
+[![Preprint Tracker: preprint trends, from posting to publication](docs/og.png)](https://statsleelab.github.io/preprint-tracker/)
+
+## What it shows
+
+- **Posting volume** by year and month, and cumulatively, for bioRxiv, medRxiv, arXiv, SSRN, Research Square, ChemRxiv, PsyArXiv, SocArXiv, EarthArXiv, TechRxiv, and Preprints.org.
+- **Year-over-year growth** for each server and for the comparable servers combined.
+- **Preprint to journal** for bioRxiv and medRxiv, overall and by subject category: the share of preprints with a journal link, the delay to publication, a Kaplan–Meier estimate that accounts for right censoring, and rates within one, two, and three years for cohorts with full follow-up.
+
+Every view has its own URL, for example [bioRxiv neuroscience](https://statsleelab.github.io/preprint-tracker/?server=biorxiv&category=neuroscience). Each chart has a CSV download.
+
+## How to read the combined numbers
+
+Sources differ in how far back their records go, so the dashboard does not add everything together.
+
+- Combined totals and growth figures use only servers whose collected history is complete and current.
+- A server is left out of the combined view, and flagged in the coverage table, when its collected history starts after the server opened, when its counts are Crossref DOI registrations (SSRN), or when its feed has stopped updating.
+- The "All tracked" option shows every server together with a caution.
+
+The [methodology page](https://statsleelab.github.io/preprint-tracker/methodology.html) has the definitions, the cross-posting audit, and the limits of each estimate.
+
+## Data sources
+
+| Servers | Source |
+| --- | --- |
+| bioRxiv, medRxiv | [bioRxiv and medRxiv API](https://api.biorxiv.org/) and its reports |
+| arXiv | [Monthly submission statistics](https://arxiv.org/stats/monthly_submissions) |
+| EarthArXiv | OAI-PMH metadata feed |
+| SSRN, Research Square, ChemRxiv, PsyArXiv, SocArXiv, TechRxiv, Preprints.org | [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) |
+
+The published aggregates are [`docs/servers.json`](docs/servers.json) (posting volume for the nine additional servers) and [`docs/data.json`](docs/data.json) (bioRxiv and medRxiv volume, categories, and journal links).
 
 ## Run locally
 
@@ -10,7 +45,7 @@ Use Python 3.11 or later. Node 22 or later is needed for the JavaScript tests an
 python3 -m http.server 8000 --directory docs
 ```
 
-Open [the local dashboard](http://localhost:8000/). The committed snapshot loads over HTTP. Read [the methodology](docs/methodology.html) for definitions and source links.
+Open [the local dashboard](http://localhost:8000/). The committed snapshot loads over HTTP.
 
 ## Refresh the data
 
@@ -37,16 +72,22 @@ python3 -m tracker.refresh --as-of YYYY-MM-DD
 
 An older rebuild needs its own cache, state, and output paths. The live source can revise historical linkage and metadata. A rebuild from live APIs reflects the metadata available when fetched.
 
-- `tracker/api.py` validates paginated source windows and saves normalized metadata.
-- `tracker/reports.py` reads the source count reports.
-- `tracker/analysis.py` computes cohort statistics from those inputs.
-- `tracker/refresh.py` orchestrates updates and exports `docs/data.json`.
-- `tracker/extended.py` combines the additional posting totals in `docs/servers.json`.
-- `docs/` renders the committed aggregates and contains the [methodology page](docs/methodology.html).
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `tracker/api.py` | Validates paginated source windows and saves normalized metadata |
+| `tracker/reports.py` | Reads the source count reports |
+| `tracker/analysis.py` | Computes cohort statistics from those inputs |
+| `tracker/refresh.py` | Orchestrates updates and exports `docs/data.json` |
+| `tracker/extended.py`, `tracker/crossref_sources.py`, `tracker/native_sources.py` | Collect the additional servers and export `docs/servers.json` |
+| `docs/` | The static site: `app.js` renders the page, `charts.js` draws the charts, `metrics.js` holds the calculations and coverage rules |
+| `data/` | Cached source responses used to rebuild the aggregates |
+| `tests/` | Python and JavaScript tests |
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/dashboard.yml` refreshes the data every day at 10:17 UTC and publishes the static `docs/` directory. The dashboard is available at [Preprint Tracker](https://statsleelab.github.io/preprint-tracker/).
+The workflow in `.github/workflows/dashboard.yml` refreshes the data every day at 10:17 UTC and publishes the static `docs/` directory.
 
 In **Settings → Pages → Build and deployment**, the branch source is **main /docs**. GitHub Pages builds the site on a regular push. The workflow requests a branch build through the GitHub Pages API after a scheduled or manual refresh because a push made with the workflow token does not start a Pages build by itself. The workflow also supports selecting **GitHub Actions** as the publishing source, using the same directory as its deployment artifact.
 
@@ -54,4 +95,15 @@ To publish on demand, use **Actions → Refresh and publish dashboard → Run wo
 
 ## Cite and reuse
 
-The aggregate counts in `docs/servers.json` and `docs/data.json` are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The underlying records remain subject to each source's terms. The notice is in `LICENSE-DATA.md`, and citation metadata is in `CITATION.cff`.
+Suggested citation, with the date of the snapshot you used:
+
+> The Lee Lab. Preprint Tracker. https://statsleelab.github.io/preprint-tracker/ (snapshot of *date*).
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff).
+
+- **Data.** The aggregate counts in `docs/servers.json` and `docs/data.json` are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [`LICENSE-DATA.md`](LICENSE-DATA.md). The underlying records remain subject to each source's terms.
+- **Code.** The source code is available under the [MIT License](LICENSE).
+
+## Feedback
+
+Report a wrong count, a missing server, or a broken view in the [issue tracker](https://github.com/statsleelab/preprint-tracker/issues).

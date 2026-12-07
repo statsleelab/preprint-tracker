@@ -1,7 +1,7 @@
 import { drawChart, emptyChart } from './charts.js';
 import { calendarYears, chartTable, compact, completeMonths, completeYears, coverageIssues, fieldLabel, fixedMonthlyCohort,
   lastMonthComplete, monthName, number, percent, rateDecline, sameMonthLastYear, sharedGrowth, signedPercent,
-  toCsv, yearOverYear } from './metrics.js?v=4';
+  toCsv, yearOverYear } from './metrics.js?v=5';
 
 const $ = id => document.getElementById(id);
 const colors = {
@@ -65,12 +65,16 @@ function issueText(scope, issue) {
   if (issue.kind === 'registration') {
     return 'Counts are Crossref DOI registrations. The steep rise after 2020 probably reflects wider DOI registration as well as more postings.';
   }
+  if (issue.kind === 'early') {
+    return `Counts before ${issue.before} are incomplete: Crossref holds few records from the server's first years. Counts from ${issue.before} on are unaffected.`;
+  }
   return `No new records since ${date(scope.through)}. The source feed appears to have stopped updating.`;
 }
 
 function issueBadge(scope, issue) {
   const label = issue.kind === 'backfill' ? `From ${monthName(issue.start.slice(0, 7))} only`
-    : issue.kind === 'registration' ? 'DOI registrations' : 'Not updating';
+    : issue.kind === 'registration' ? 'DOI registrations'
+      : issue.kind === 'early' ? `Thin before ${issue.before}` : 'Not updating';
   const badge = el('span', label, 'badge warn');
   badge.title = issueText(scope, issue);
   return badge;
@@ -131,7 +135,8 @@ function renderVolume(scope) {
   const comparing = count => combined ? ` · ${count} servers` : '';
   const limited = serverScopes.length - comparable.length;
   const issues = combined ? [] : issuesFor(scope);
-  const flag = issues.length ? ' · see the coverage note' : '';
+  const blocking = issues.some(issue => !issue.advisory);
+  const flag = blocking ? ' · see the coverage note' : '';
 
   $('server-set').hidden = !combined;
   for (const button of $('server-set').querySelectorAll('button')) {
@@ -158,10 +163,10 @@ function renderVolume(scope) {
       combined ? `${sources.length} servers · through each coverage date` : `Through ${date(scope.through)}`),
     metric('Annual growth', yearly ? signedPercent(yearly.rate) : '—',
       yearly ? `${yearly.key} vs. ${yearly.prior}${comparing(yearly.sources)}${flag}` : 'Two complete years required',
-      yearly && issues.length),
+      yearly && blocking),
     metric('Monthly growth vs. last year', monthly ? signedPercent(monthly.rate) : '—',
       monthly ? `${monthName(monthly.key)} vs. ${monthName(monthly.prior)}${comparing(monthCohort.sources.length)}${flag}` : 'No matching months',
-      monthly && issues.length),
+      monthly && blocking),
   );
 
   for (const button of $('periods').querySelectorAll('button')) {
@@ -491,7 +496,7 @@ async function start() {
   const extra = extended.status === 'fulfilled' ? extended.value.scopes : [];
   scopes = new Map([...snapshot.scopes, ...extra].map(scope => [scope.id, scope]));
   serverScopes = [scopes.get('biorxiv'), scopes.get('medrxiv'), ...extra];
-  comparable = serverScopes.filter(scope => !issuesFor(scope).length);
+  comparable = serverScopes.filter(scope => !issuesFor(scope).some(issue => !issue.advisory));
   $('server').append(...serverScopes.map(scope => option(scope.label, scope.id)));
   renderServerTable();
 
